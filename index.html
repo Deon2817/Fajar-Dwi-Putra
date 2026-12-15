@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAJAR_ | IT Infrastructure, DevOps &amp; Cybersecurity Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk (Monumental Display), Inter (Editorial Body), JetBrains Mono (Technical Index) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0A0A0A',
+                        surface: '#121212',
+                        surfaceHover: '#171717',
+                        hairline: '#1E1E1E',
+                        hairlineLight: '#2B2B2B',
+                        offwhite: '#F4F4F5',
+                        muted: '#8E8E93',
+                        accent: '#FF4D00',
+                        volt: '#E5FF00',
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'marquee': 'marquee 28s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Editorial Brutalist & Swiss Grid Utilities */
+        body {
+            background-color: #0A0A0A;
+            color: #F4F4F5;
+            background-image: 
+                linear-gradient(to right, rgba(30, 30, 30, 0.35) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 30, 30, 0.35) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+
+        .monumental-title {
+            font-size: clamp(4.2rem, 15.5vw, 14.5rem);
+            line-height: 0.88;
+            letter-spacing: -0.05em;
+        }
+
+        .blueprint-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255, 77, 0, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 77, 0, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .blueprint-grid-volt {
+            background-image: 
+                linear-gradient(to right, rgba(229, 255, 0, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(229, 255, 0, 0.07) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2B2B2B;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF4D00;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-offwhite font-sans antialiased selection:bg-accent selection:text-white overflow-x-hidden">
+
+    <!-- Custom Toast Notification Box (Replaces alert()) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-surface border border-accent/60 text-offwhite px-5 py-4 shadow-2xl flex items-center gap-3.5 max-w-sm">
+            <div class="w-8 h-8 bg-accent/15 border border-accent/40 flex items-center justify-center text-accent shrink-0">
+                <i data-lucide="terminal" class="w-4 h-4"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="font-mono text-xs uppercase tracking-wider font-semibold text-offwhite">ACTION CONFIRMED</p>
+                <p id="toast-message" class="text-xs text-muted mt-0.5">Copied to clipboard.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIXED TOP UTILITY BAR (Davies Editorial Header) -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-hairline">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-14 flex items-center justify-between text-xs font-mono">
+            <!-- Left: Copyable Direct Email -->
+            <div class="flex items-center gap-4">
+                <button type="button" onclick="copyEmail('fajar@521talenta.com')" class="group flex items-center gap-2 text-offwhite hover:text-accent transition-colors cursor-pointer" title="Click to copy email">
+                    <span class="w-2 h-2 bg-accent inline-block"></span>
+                    <span class="tracking-tight">fajar@521talenta.com</span>
+                    <i data-lucide="copy" class="w-3 h-3 text-muted group-hover:text-accent transition-colors"></i>
+                </button>
+            </div>
+
+            <!-- Center: Live Ticking Jakarta (WIB) Clock & Status -->
+            <div class="hidden md:flex items-center gap-6 text-muted">
+                <div class="flex items-center gap-2">
+                    <span class="text-offwhite font-medium" id="jakarta-clock">JKT 00:00:00 WIB</span>
+                </div>
+                <span class="text-hairlineLight">|</span>
+                <div class="flex items-center gap-2 text-offwhite">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-volt opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-volt"></span>
+                    </span>
+                    <span class="tracking-wider">AVAILABLE FOR WORK</span>
+                </div>
+            </div>
+
+            <!-- Right: Full-Screen Menu Trigger -->
+            <div class="flex items-center gap-3">
+                <a href="https://github.com/Deon2817" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 border border-hairline hover:border-offwhite text-muted hover:text-offwhite transition-colors">
+                    <span>GH/DEON2817</span>
+                    <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </a>
+                <button id="menu-open-btn" type="button" aria-label="Open Navigation Overlay" class="px-3.5 py-1.5 bg-offwhite text-obsidian hover:bg-accent hover:text-white font-semibold tracking-widest uppercase transition-colors flex items-center gap-2 cursor-pointer">
+                    <span>MENU</span>
+                    <i data-lucide="equal" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- FULL-SCREEN EDITORIAL OVERLAY MENU -->
+    <div id="fullscreen-menu" class="fixed inset-0 z-50 bg-obsidian/98 backdrop-blur-xl hidden flex-col justify-between p-6 sm:p-12 border-b border-hairline overflow-y-auto">
+        <!-- Overlay Top Bar -->
+        <div class="max-w-[1440px] w-full mx-auto flex items-center justify-between border-b border-hairline pb-4 font-mono text-xs">
+            <div class="flex items-center gap-3">
+                <span class="text-accent font-bold">FAJAR_</span>
+                <span class="text-muted">// NAVIGATION INDEX</span>
+            </div>
+            <button id="menu-close-btn" type="button" class="px-3.5 py-1.5 border border-hairlineLight hover:border-accent text-offwhite hover:text-accent uppercase tracking-widest flex items-center gap-2 transition-colors cursor-pointer">
+                <span>CLOSE</span>
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+
+        <!-- Overlay Center Navigation Links -->
+        <nav class="max-w-[1440px] w-full mx-auto my-auto py-8">
+            <ul class="divide-y divide-hairline border-y border-hairline">
+                <li>
+                    <a href="#home" class="overlay-nav-link group flex flex-col sm:flex-row sm:items-baseline justify-between py-4 sm:py-5 px-2 hover:bg-surface transition-colors">
+                        <div class="flex items-baseline gap-4 sm:gap-8">
+                            <span class="font-mono text-xs sm:text-sm text-accent">01</span>
+                            <span class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-offwhite group-hover:translate-x-2 transition-transform">/HOME</span>
+                        </div>
+                        <span class="font-mono text-xs text-muted group-hover:text-volt mt-1 sm:mt-0 transition-colors">// Return to Hero &amp; System Overview</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#works" class="overlay-nav-link group flex flex-col sm:flex-row sm:items-baseline justify-between py-4 sm:py-5 px-2 hover:bg-surface transition-colors">
+                        <div class="flex items-baseline gap-4 sm:gap-8">
+                            <span class="font-mono text-xs sm:text-sm text-accent">02</span>
+                            <span class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-offwhite group-hover:translate-x-2 transition-transform">/WORKS</span>
+                        </div>
+                        <span class="font-mono text-xs text-muted group-hover:text-volt mt-1 sm:mt-0 transition-colors">// View Selected Infrastructure, Security &amp; Web Case Studies</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#services" class="overlay-nav-link group flex flex-col sm:flex-row sm:items-baseline justify-between py-4 sm:py-5 px-2 hover:bg-surface transition-colors">
+                        <div class="flex items-baseline gap-4 sm:gap-8">
+                            <span class="font-mono text-xs sm:text-sm text-accent">03</span>
+                            <span class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-offwhite group-hover:translate-x-2 transition-transform">/SERVICES</span>
+                        </div>
+                        <span class="font-mono text-xs text-muted group-hover:text-volt mt-1 sm:mt-0 transition-colors">// View Engineering Capabilities &amp; Technical Offerings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#about" class="overlay-nav-link group flex flex-col sm:flex-row sm:items-baseline justify-between py-4 sm:py-5 px-2 hover:bg-surface transition-colors">
+                        <div class="flex items-baseline gap-4 sm:gap-8">
+                            <span class="font-mono text-xs sm:text-sm text-accent">04</span>
+                            <span class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-offwhite group-hover:translate-x-2 transition-transform">/ABOUT</span>
+                        </div>
+                        <span class="font-mono text-xs text-muted group-hover:text-volt mt-1 sm:mt-0 transition-colors">// View Experience Timeline, ITTS Studies &amp; Tech Stack</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#process" class="overlay-nav-link group flex flex-col sm:flex-row sm:items-baseline justify-between py-4 sm:py-5 px-2 hover:bg-surface transition-colors">
+                        <div class="flex items-baseline gap-4 sm:gap-8">
+                            <span class="font-mono text-xs sm:text-sm text-accent">05</span>
+                            <span class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-offwhite group-hover:translate-x-2 transition-transform">/PROCESS</span>
+                        </div>
+                        <span class="font-mono text-xs text-muted group-hover:text-volt mt-1 sm:mt-0 transition-colors">// View 3-Phase Architectural Execution Workflow</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#contact" class="overlay-nav-link group flex flex-col sm:flex-row sm:items-baseline justify-between py-4 sm:py-5 px-2 hover:bg-surface transition-colors">
+                        <div class="flex items-baseline gap-4 sm:gap-8">
+                            <span class="font-mono text-xs sm:text-sm text-accent">06</span>
+                            <span class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-offwhite group-hover:translate-x-2 transition-transform">/CONTACT</span>
+                        </div>
+                        <span class="font-mono text-xs text-muted group-hover:text-volt mt-1 sm:mt-0 transition-colors">// Initiate a Project Inquiry or Technical Collaboration</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Overlay Footer Metadata -->
+        <div class="max-w-[1440px] w-full mx-auto pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-muted">
+            <div>SOUTH JAKARTA, INDONESIA — 6.3006° S, 106.7942° E</div>
+            <div class="flex items-center gap-6">
+                <a href="https://github.com/Deon2817" target="_blank" rel="noopener noreferrer" class="hover:text-offwhite transition-colors">GITHUB</a>
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-offwhite transition-colors">LINKEDIN</a>
+                <button type="button" onclick="copyEmail('fajar@521talenta.com')" class="hover:text-accent transition-colors cursor-pointer">EMAIL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main class="pt-14">
+
+        <!-- 01 / HERO SECTION (Editorial Brutalist Davies Style) -->
+        <section id="home" class="border-b border-hairline">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-10 sm:pt-16 pb-12 sm:pb-20">
+                
+                <!-- Top Metadata Strip -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 sm:pb-8 border-b border-hairline font-mono text-xs tracking-wider uppercase text-muted">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-offwhite">
+                        <span>IT INFRASTRUCTURE</span>
+                        <span class="text-accent">&bull;</span>
+                        <span>DEVOPS &amp; CYBERSEC</span>
+                        <span class="text-accent">&bull;</span>
+                        <span>IT UNDERGRADUATE</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-muted">HANDLE:</span>
+                        <span class="text-volt font-semibold">@DEON2817</span>
+                    </div>
+                </div>
+
+                <!-- Monumental Oversized Brand Mark -->
+                <div class="py-8 sm:py-12 border-b border-hairline overflow-hidden">
+                    <h1 class="font-display font-bold monumental-title text-offwhite uppercase select-none">
+                        FAJAR<span class="text-accent animate-pulse">_</span>
+                    </h1>
+                </div>
+
+                <!-- Editorial Value Proposition & Architectural Grid Split -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-hairline">
+                    <!-- Left 7 Cols: Editorial Statement -->
+                    <div class="lg:col-span-7 py-8 sm:py-12 lg:pr-12 lg:border-r border-hairline flex flex-col justify-between gap-8">
+                        <div class="space-y-4">
+                            <span class="font-mono text-xs text-accent uppercase tracking-widest block">// 01 — ENGINEERING STATEMENT</span>
+                            <p class="font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-offwhite leading-snug tracking-tight">
+                                I engineer resilient network architectures, self-hosted automation pipelines, and secure digital systems with purpose.
+                            </p>
+                            <p class="text-muted text-sm sm:text-base max-w-2xl leading-relaxed">
+                                Fajar Dwi Putra — combining enterprise multi-site infrastructure operations at <span class="text-offwhite">PT Lima Dua Satu Teknologi Mandiri</span> with formal Information Technology studies at <span class="text-offwhite">ITTS</span>. Focused on open-source autonomy, Zero-Trust hardening, and high-availability systems.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-4">
+                            <a href="#contact" class="px-6 py-3.5 bg-accent hover:bg-offwhite text-white hover:text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors inline-flex items-center gap-2.5">
+                                <span>START A PROJECT</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#works" class="px-6 py-3.5 bg-surface hover:bg-surfaceHover border border-hairlineLight hover:border-offwhite text-offwhite font-mono text-xs font-semibold uppercase tracking-widest transition-colors inline-flex items-center gap-2.5">
+                                <span>EXPLORE SELECTED WORKS</span>
+                                <i data-lucide="arrow-down-right" class="w-4 h-4 text-accent"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Cols: Live Telemetry & Architectural Spec Card -->
+                    <div class="lg:col-span-5 py-8 sm:py-12 lg:pl-10 flex flex-col justify-between gap-6">
+                        <div class="bg-surface border border-hairline p-5 sm:p-6 blueprint-grid">
+                            <div class="flex items-center justify-between pb-3 mb-4 border-b border-hairline font-mono text-xs">
+                                <span class="text-offwhite font-semibold">SYS.SPEC // NODE-01</span>
+                                <span class="text-volt px-2 py-0.5 bg-volt/10 border border-volt/30">OPERATIONAL</span>
+                            </div>
+                            <dl class="space-y-3 font-mono text-xs">
+                                <div class="flex justify-between gap-4 border-b border-hairline/70 pb-2">
+                                    <dt class="text-muted">PRIMARY ROLE</dt>
+                                    <dd class="text-offwhite text-right">IT Infra &amp; R&amp;D Engineer</dd>
+                                </div>
+                                <div class="flex justify-between gap-4 border-b border-hairline/70 pb-2">
+                                    <dt class="text-muted">ACADEMIC TRACK</dt>
+                                    <dd class="text-offwhite text-right">B.Sc. Info. Technology (ITTS)</dd>
+                                </div>
+                                <div class="flex justify-between gap-4 border-b border-hairline/70 pb-2">
+                                    <dt class="text-muted">CORE STACK</dt>
+                                    <dd class="text-offwhite text-right">Proxmox / MikroTik / Docker</dd>
+                                </div>
+                                <div class="flex justify-between gap-4 border-b border-hairline/70 pb-2">
+                                    <dt class="text-muted">SECURITY &amp; SIEM</dt>
+                                    <dd class="text-offwhite text-right">Wazuh / Kali / UU PDP Ready</dd>
+                                </div>
+                                <div class="flex justify-between gap-4">
+                                    <dt class="text-muted">AUTOMATION &amp; AI</dt>
+                                    <dd class="text-accent text-right">n8n + Local Ollama LLMs</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <!-- Bottom Quick Links Row -->
+                        <div class="grid grid-cols-3 border border-hairline bg-surface divide-x divide-hairline font-mono text-xs">
+                            <a href="https://github.com/Deon2817" target="_blank" rel="noopener noreferrer" class="p-3.5 text-center hover:bg-offwhite hover:text-obsidian transition-colors flex items-center justify-center gap-1.5">
+                                <span>GITHUB</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="p-3.5 text-center hover:bg-offwhite hover:text-obsidian transition-colors flex items-center justify-center gap-1.5">
+                                <span>LINKEDIN</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                            <button type="button" onclick="copyEmail('fajar@521talenta.com')" class="p-3.5 text-center hover:bg-accent hover:text-white transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                                <span>COPY MAIL</span>
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Swiss-Grid Capability Ticker Marquee -->
+                <div class="pt-6 overflow-hidden whitespace-nowrap font-mono text-xs text-muted uppercase tracking-widest">
+                    <div class="inline-flex items-center gap-8 animate-marquee">
+                        <span>// MULTI-SITE VLAN SEGMENTATION</span>
+                        <span class="text-accent">&diams;</span>
+                        <span>PROXMOX VE CLUSTERING</span>
+                        <span class="text-volt">&diams;</span>
+                        <span>WAZUH SIEM &amp; XDR HARDENING</span>
+                        <span class="text-accent">&diams;</span>
+                        <span>N8N + OLLAMA LOCAL AI PIPELINES</span>
+                        <span class="text-volt">&diams;</span>
+                        <span>PRTG &amp; ZABBIX OBSERVABILITY</span>
+                        <span class="text-accent">&diams;</span>
+                        <span>FULL-STACK WEB &amp; QA DEPLOYMENT</span>
+                        <span class="text-volt">&diams;</span>
+                        <!-- Duplicate for seamless loop -->
+                        <span>// MULTI-SITE VLAN SEGMENTATION</span>
+                        <span class="text-accent">&diams;</span>
+                        <span>PROXMOX VE CLUSTERING</span>
+                        <span class="text-volt">&diams;</span>
+                        <span>WAZUH SIEM &amp; XDR HARDENING</span>
+                        <span class="text-accent">&diams;</span>
+                        <span>N8N + OLLAMA LOCAL AI PIPELINES</span>
+                        <span class="text-volt">&diams;</span>
+                        <span>PRTG &amp; ZABBIX OBSERVABILITY</span>
+                        <span class="text-accent">&diams;</span>
+                        <span>FULL-STACK WEB &amp; QA DEPLOYMENT</span>
+                        <span class="text-volt">&diams;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 / SELECTED WORKS SECTION -->
+        <section id="works" class="border-b border-hairline py-20 sm:py-28">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+                
+                <!-- Section Header & Filter Tabs -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-hairline">
+                    <div>
+                        <span class="font-mono text-xs text-accent uppercase tracking-widest block mb-3">02 /WORKS — CASE STUDIES</span>
+                        <h2 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-offwhite uppercase">
+                            Selected Works
+                        </h2>
+                    </div>
+
+                    <!-- Interactive Category Filter Tabs -->
+                    <div id="work-filters" class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                        <button type="button" data-filter="all" class="work-filter-btn active px-4 py-2.5 bg-offwhite text-obsidian font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                            ALL [05]
+                        </button>
+                        <button type="button" data-filter="infra" class="work-filter-btn px-4 py-2.5 bg-surface text-muted border border-hairline hover:border-offwhite hover:text-offwhite uppercase tracking-wider transition-colors cursor-pointer">
+                            INFRA &amp; DEVOPS
+                        </button>
+                        <button type="button" data-filter="security" class="work-filter-btn px-4 py-2.5 bg-surface text-muted border border-hairline hover:border-offwhite hover:text-offwhite uppercase tracking-wider transition-colors cursor-pointer">
+                            CYBERSECURITY
+                        </button>
+                        <button type="button" data-filter="web" class="work-filter-btn px-4 py-2.5 bg-surface text-muted border border-hairline hover:border-offwhite hover:text-offwhite uppercase tracking-wider transition-colors cursor-pointer">
+                            WEB &amp; AI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Projects Architectural Grid -->
+                <div id="works-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 pt-10">
+
+                    <!-- PROJECT 1 -->
+                    <article data-category="infra" onclick="openProjectModal(0)" class="work-card group bg-surface border border-hairline hover:border-accent transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                        <!-- Custom Architectural SVG Blueprint Visual -->
+                        <div class="h-56 sm:h-64 bg-obsidian border-b border-hairline p-6 blueprint-grid relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute top-4 left-4 font-mono text-[11px] text-muted">FIG. 01 // TOPOLOGY-4-SITES</div>
+                            <div class="absolute top-4 right-4 font-mono text-[11px] px-2 py-0.5 bg-surface border border-hairline text-offwhite">2026</div>
+                            <!-- Crisp SVG Topology Diagram -->
+                            <svg class="w-full max-w-xs h-36 text-offwhite group-hover:scale-105 transition-transform duration-500" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="115" y="10" width="90" height="32" fill="#121212" stroke="#FF4D00" stroke-width="1.5"/>
+                                <text x="160" y="30" fill="#F4F4F5" font-family="JetBrains Mono" font-size="10" text-anchor="middle">CORE MIKROTIK</text>
+                                <line x1="160" y1="42" x2="160" y2="68" stroke="#8E8E93" stroke-dasharray="3 3"/>
+                                <line x1="45" y1="68" x2="275" y2="68" stroke="#8E8E93"/>
+                                <line x1="45" y1="68" x2="45" y2="90" stroke="#8E8E93"/>
+                                <line x1="122" y1="68" x2="122" y2="90" stroke="#8E8E93"/>
+                                <line x1="198" y1="68" x2="198" y2="90" stroke="#8E8E93"/>
+                                <line x1="275" y1="68" x2="275" y2="90" stroke="#8E8E93"/>
+                                <rect x="15" y="90" width="60" height="32" fill="#121212" stroke="#2B2B2B"/>
+                                <text x="45" y="109" fill="#8E8E93" font-family="JetBrains Mono" font-size="9" text-anchor="middle">SITE 01</text>
+                                <rect x="92" y="90" width="60" height="32" fill="#121212" stroke="#2B2B2B"/>
+                                <text x="122" y="109" fill="#8E8E93" font-family="JetBrains Mono" font-size="9" text-anchor="middle">SITE 02</text>
+                                <rect x="168" y="90" width="60" height="32" fill="#121212" stroke="#2B2B2B"/>
+                                <text x="198" y="109" fill="#8E8E93" font-family="JetBrains Mono" font-size="9" text-anchor="middle">SITE 03</text>
+                                <rect x="245" y="90" width="60" height="32" fill="#121212" stroke="#E5FF00"/>
+                                <text x="275" y="109" fill="#E5FF00" font-family="JetBrains Mono" font-size="9" text-anchor="middle">SITE 04</text>
+                            </svg>
+                            <div class="absolute bottom-3 right-4 font-mono text-xs text-accent opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                                <span>INSPECT ARCHITECTURE</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-accent mb-3">
+                                    <span>// NETWORK ARCHITECTURE</span>
+                                    <span class="text-muted">4 FACILITIES</span>
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-offwhite group-hover:text-accent transition-colors mb-3">
+                                    Multi-Site Enterprise Network &amp; VLAN Architecture
+                                </h3>
+                                <p class="text-sm text-muted leading-relaxed mb-6">
+                                    Engineered end-to-end Layer 2/3 segmentation, dual-WAN failover, and encrypted site-to-site VPN tunnels across 4 operational facilities using MikroTik, UniFi, TP-Link JetStream, and Ruijie hardware.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-hairline flex flex-wrap gap-2 font-mono text-[11px] text-offwhite">
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">MikroTik RouterOS</span>
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">UniFi</span>
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">TP-Link JetStream</span>
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">Ruijie</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 2 -->
+                    <article data-category="infra security" onclick="openProjectModal(1)" class="work-card group bg-surface border border-hairline hover:border-volt transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                        <div class="h-56 sm:h-64 bg-obsidian border-b border-hairline p-6 blueprint-grid-volt relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute top-4 left-4 font-mono text-[11px] text-muted">FIG. 02 // TELEMETRY &amp; SIEM</div>
+                            <div class="absolute top-4 right-4 font-mono text-[11px] px-2 py-0.5 bg-surface border border-hairline text-offwhite">2026</div>
+                            <!-- Crisp SVG Observability Visual -->
+                            <svg class="w-full max-w-xs h-36 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="10" y="15" width="300" height="110" fill="#121212" stroke="#2B2B2B"/>
+                                <polyline points="22,95 65,88 105,52 145,74 185,35 225,48 265,26 298,30" stroke="#E5FF00" stroke-width="2" fill="none"/>
+                                <polyline points="22,108 75,104 125,96 175,101 225,84 275,90 298,78" stroke="#FF4D00" stroke-width="1.5" stroke-dasharray="4 2" fill="none"/>
+                                <circle cx="185" cy="35" r="4" fill="#E5FF00"/>
+                                <circle cx="265" cy="26" r="4" fill="#E5FF00"/>
+                                <text x="22" y="34" fill="#F4F4F5" font-family="JetBrains Mono" font-size="9">PROXMOX + PRTG + ZABBIX + WAZUH</text>
+                            </svg>
+                            <div class="absolute bottom-3 right-4 font-mono text-xs text-volt opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                                <span>INSPECT ARCHITECTURE</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-volt mb-3">
+                                    <span>// OBSERVABILITY &amp; SIEM</span>
+                                    <span class="text-muted">99.9% UPTIME</span>
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-offwhite group-hover:text-volt transition-colors mb-3">
+                                    Unified Observability &amp; EWS Platform
+                                </h3>
+                                <p class="text-sm text-muted leading-relaxed mb-6">
+                                    Deployed a centralized Early Warning System (EWS) integrating Proxmox VE virtualization telemetry, PRTG &amp; Zabbix SNMP metrics, and Wazuh SIEM/XDR endpoint security alerting.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-hairline flex flex-wrap gap-2 font-mono text-[11px] text-offwhite">
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">Proxmox VE</span>
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">PRTG</span>
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">Zabbix</span>
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">Wazuh SIEM</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 3 -->
+                    <article data-category="infra web" onclick="openProjectModal(2)" class="work-card group bg-surface border border-hairline hover:border-accent transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                        <div class="h-56 sm:h-64 bg-obsidian border-b border-hairline p-6 blueprint-grid relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute top-4 left-4 font-mono text-[11px] text-muted">FIG. 03 // LOCAL AI PIPELINE</div>
+                            <div class="absolute top-4 right-4 font-mono text-[11px] px-2 py-0.5 bg-surface border border-hairline text-offwhite">2026</div>
+                            <!-- Crisp SVG Pipeline Visual -->
+                            <svg class="w-full max-w-xs h-36 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="12" y="48" width="66" height="44" fill="#121212" stroke="#FF4D00" stroke-width="1.5"/>
+                                <text x="45" y="74" fill="#F4F4F5" font-family="JetBrains Mono" font-size="10" text-anchor="middle">n8n CORE</text>
+                                <line x1="78" y1="70" x2="118" y2="70" stroke="#FF4D00" stroke-width="1.5"/>
+                                <rect x="118" y="34" width="86" height="72" fill="#121212" stroke="#E5FF00" stroke-width="1.5"/>
+                                <text x="161" y="65" fill="#E5FF00" font-family="JetBrains Mono" font-size="10" text-anchor="middle">OLLAMA QWEN</text>
+                                <text x="161" y="82" fill="#8E8E93" font-family="JetBrains Mono" font-size="8" text-anchor="middle">+ KOKORO TTS</text>
+                                <line x1="204" y1="70" x2="242" y2="70" stroke="#8E8E93" stroke-width="1.5"/>
+                                <rect x="242" y="48" width="66" height="44" fill="#121212" stroke="#2B2B2B"/>
+                                <text x="275" y="74" fill="#F4F4F5" font-family="JetBrains Mono" font-size="9" text-anchor="middle">CF TUNNEL</text>
+                            </svg>
+                            <div class="absolute bottom-3 right-4 font-mono text-xs text-accent opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                                <span>INSPECT ARCHITECTURE</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-accent mb-3">
+                                    <span>// SELF-HOSTED AI</span>
+                                    <span class="text-muted">ZERO-CLOUD LOCK-IN</span>
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-offwhite group-hover:text-accent transition-colors mb-3">
+                                    Self-Hosted AI &amp; Automation Engine
+                                </h3>
+                                <p class="text-sm text-muted leading-relaxed mb-6">
+                                    Architected an autonomous homelab pipeline pairing n8n orchestration with local Ollama Qwen LLMs and Kokoro neural TTS, securely exposed via Zero-Trust Cloudflare Tunnels.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-hairline flex flex-wrap gap-2 font-mono text-[11px] text-offwhite">
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">n8n</span>
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">Ollama Qwen</span>
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">Kokoro TTS</span>
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">Cloudflare Tunnel</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 4 -->
+                    <article data-category="web" onclick="openProjectModal(3)" class="work-card group bg-surface border border-hairline hover:border-volt transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                        <div class="h-56 sm:h-64 bg-obsidian border-b border-hairline p-6 blueprint-grid-volt relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute top-4 left-4 font-mono text-[11px] text-muted">FIG. 04 // PRODUCTION PLATFORMS</div>
+                            <div class="absolute top-4 right-4 font-mono text-[11px] px-2 py-0.5 bg-surface border border-hairline text-offwhite">2025 — 2026</div>
+                            <!-- Crisp SVG Web Wireframe Visual -->
+                            <svg class="w-full max-w-xs h-36 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="24" y="18" width="180" height="92" fill="#121212" stroke="#2B2B2B"/>
+                                <line x1="24" y1="34" x2="204" y2="34" stroke="#2B2B2B"/>
+                                <text x="34" y="29" fill="#8E8E93" font-family="JetBrains Mono" font-size="8">INDOKERJA.ID</text>
+                                <rect x="116" y="42" width="180" height="84" fill="#171717" stroke="#E5FF00" stroke-width="1.5"/>
+                                <line x1="116" y1="58" x2="296" y2="58" stroke="#2B2B2B"/>
+                                <text x="126" y="53" fill="#E5FF00" font-family="JetBrains Mono" font-size="8">TY CONSULTING // PROD</text>
+                                <rect x="128" y="68" width="75" height="10" fill="#2B2B2B"/>
+                                <rect x="128" y="84" width="140" height="8" fill="#1E1E1E"/>
+                                <rect x="128" y="98" width="54" height="14" fill="#FF4D00"/>
+                            </svg>
+                            <div class="absolute bottom-3 right-4 font-mono text-xs text-volt opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                                <span>INSPECT ARCHITECTURE</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-volt mb-3">
+                                    <span>// FULL-STACK &amp; QA</span>
+                                    <span class="text-muted">PRODUCTION DEPLOYMENT</span>
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-offwhite group-hover:text-volt transition-colors mb-3">
+                                    IndoKerja.id &amp; TY Consulting Web Platforms
+                                </h3>
+                                <p class="text-sm text-muted leading-relaxed mb-6">
+                                    Led technical QA, end-to-end release workflows, SSL/reverse-proxy hardening, and corporate web engineering for IndoKerja.id career portal and TY Consulting digital presence.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-hairline flex flex-wrap gap-2 font-mono text-[11px] text-offwhite">
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">Full-Stack QA</span>
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">Nginx / SSL</span>
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">CI/CD Release</span>
+                                <span class="px-2.5 py-1 bg-obsidian border border-hairline">Performance Audit</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 5 (Full Width Span on Desktop for Editorial Balance) -->
+                    <article data-category="security" onclick="openProjectModal(4)" class="work-card md:col-span-2 group bg-surface border border-hairline hover:border-accent transition-all duration-300 cursor-pointer grid grid-cols-1 lg:grid-cols-12">
+                        <div class="lg:col-span-5 h-56 lg:h-auto bg-obsidian border-b lg:border-b-0 lg:border-r border-hairline p-6 blueprint-grid relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute top-4 left-4 font-mono text-[11px] text-muted">FIG. 05 // RED/BLUE RANGE</div>
+                            <div class="absolute top-4 right-4 font-mono text-[11px] px-2 py-0.5 bg-surface border border-hairline text-offwhite">2026</div>
+                            <div class="font-mono text-xs space-y-1.5 text-left w-full max-w-xs bg-surface/90 border border-hairline p-4 group-hover:border-accent/60 transition-colors">
+                                <div class="text-accent">$ nmap -sC -sV -O 10.10.20.0/24</div>
+                                <div class="text-muted">Starting Nmap Recon Sweep...</div>
+                                <div class="text-offwhite">22/tcp open ssh OpenSSH 9.6</div>
+                                <div class="text-offwhite">443/tcp open ssl/nginx</div>
+                                <div class="text-volt">[WAZUH] Rule 5710 Triggered &rarr; Blocked</div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-accent mb-3">
+                                    <span>// OFFENSIVE SECURITY &amp; HARDENING</span>
+                                    <span class="text-muted">HTB ACADEMY &amp; ISOLATED LAB</span>
+                                </div>
+                                <h3 class="font-display text-2xl sm:text-3xl font-bold text-offwhite group-hover:text-accent transition-colors mb-3">
+                                    Kali Linux Offensive Security &amp; Recon Lab
+                                </h3>
+                                <p class="text-sm sm:text-base text-muted leading-relaxed mb-6 max-w-2xl">
+                                    Isolated purple-team simulation range combining Kali Linux enumeration, Nmap reconnaissance, and HTB Academy penetration testing methodologies with endpoint privilege control and Wazuh SIEM detection rule validation.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+                                <div class="flex flex-wrap gap-2 font-mono text-[11px] text-offwhite">
+                                    <span class="px-2.5 py-1 bg-obsidian border border-hairline">Kali Linux</span>
+                                    <span class="px-2.5 py-1 bg-obsidian border border-hairline">Nmap Recon</span>
+                                    <span class="px-2.5 py-1 bg-obsidian border border-hairline">HTB Academy</span>
+                                    <span class="px-2.5 py-1 bg-obsidian border border-hairline">Endpoint Hardening</span>
+                                </div>
+                                <span class="font-mono text-xs text-accent flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                    <span>OPEN CASE DETAILS</span>
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 / SERVICES SECTION (Davies Editorial Numbered Rows) -->
+        <section id="services" class="border-b border-hairline py-20 sm:py-28">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+                <div class="pb-10 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <span class="font-mono text-xs text-accent uppercase tracking-widest block mb-3">03 /SERVICES — CAPABILITIES</span>
+                        <h2 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-offwhite uppercase">
+                            Engineering Services
+                        </h2>
+                    </div>
+                    <p class="text-muted text-sm sm:text-base max-w-md">
+                        Specialized infrastructure, defensive security, and automation architectures built for reliability and full operational ownership.
+                    </p>
+                </div>
+
+                <!-- Numbered Service Rows -->
+                <div class="divide-y divide-hairline border-b border-hairline">
+
+                    <!-- Service 01 -->
+                    <div class="group py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start hover:bg-surface/40 px-2 sm:px-4 transition-colors">
+                        <div class="lg:col-span-2 font-mono text-sm text-accent font-bold">
+                            01 /INFRA
+                        </div>
+                        <div class="lg:col-span-5 space-y-3">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-offwhite group-hover:text-accent transition-colors">
+                                Network &amp; Infrastructure Engineering
+                            </h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed">
+                                Designing fault-tolerant multi-site networks, high-availability Proxmox virtualization clusters, and proactive SNMP/telemetry observability stacks.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-3 font-mono text-xs space-y-2.5 text-offwhite">
+                            <div><span class="text-accent">//</span> Multi-Site VLAN &amp; Routing</div>
+                            <div><span class="text-accent">//</span> Proxmox Virtualization</div>
+                            <div><span class="text-accent">//</span> PRTG &amp; Zabbix Monitoring</div>
+                            <div><span class="text-accent">//</span> High-Availability Design</div>
+                        </div>
+                        <div class="lg:col-span-2 flex lg:justify-end">
+                            <button type="button" onclick="selectServiceAndScroll('Network & Infrastructure Engineering')" class="px-4 py-2.5 border border-hairlineLight group-hover:border-accent group-hover:bg-accent group-hover:text-white font-mono text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-2 cursor-pointer">
+                                <span>START A PROJECT</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Service 02 -->
+                    <div class="group py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start hover:bg-surface/40 px-2 sm:px-4 transition-colors">
+                        <div class="lg:col-span-2 font-mono text-sm text-volt font-bold">
+                            02 /SECOPS
+                        </div>
+                        <div class="lg:col-span-5 space-y-3">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-offwhite group-hover:text-volt transition-colors">
+                                Cybersecurity &amp; SIEM Hardening
+                            </h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed">
+                                Protecting critical endpoints and network perimeters through centralized Wazuh SIEM monitoring, vulnerability scanning, and regulatory compliance readiness.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-3 font-mono text-xs space-y-2.5 text-offwhite">
+                            <div><span class="text-volt">//</span> Wazuh SIEM Deployment</div>
+                            <div><span class="text-volt">//</span> Vulnerability Assessment</div>
+                            <div><span class="text-volt">//</span> Endpoint Privilege Control</div>
+                            <div><span class="text-volt">//</span> UU PDP Compliance Readiness</div>
+                        </div>
+                        <div class="lg:col-span-2 flex lg:justify-end">
+                            <button type="button" onclick="selectServiceAndScroll('Cybersecurity & SIEM Hardening')" class="px-4 py-2.5 border border-hairlineLight group-hover:border-volt group-hover:bg-volt group-hover:text-obsidian font-mono text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-2 cursor-pointer">
+                                <span>START A PROJECT</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Service 03 -->
+                    <div class="group py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start hover:bg-surface/40 px-2 sm:px-4 transition-colors">
+                        <div class="lg:col-span-2 font-mono text-sm text-accent font-bold">
+                            03 /AUTO-WEB
+                        </div>
+                        <div class="lg:col-span-5 space-y-3">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-offwhite group-hover:text-accent transition-colors">
+                                Self-Hosted AI &amp; Web Development
+                            </h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed">
+                                Eliminating SaaS vendor lock-in with self-hosted n8n workflows, private local LLMs, and production-hardened web platforms backed by rigorous QA.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-3 font-mono text-xs space-y-2.5 text-offwhite">
+                            <div><span class="text-accent">//</span> n8n Workflow Automation</div>
+                            <div><span class="text-accent">//</span> Local LLM Integration</div>
+                            <div><span class="text-accent">//</span> Full-Stack Web &amp; WordPress</div>
+                            <div><span class="text-accent">//</span> Technical QA &amp; Auditing</div>
+                        </div>
+                        <div class="lg:col-span-2 flex lg:justify-end">
+                            <button type="button" onclick="selectServiceAndScroll('Self-Hosted AI & Web Development')" class="px-4 py-2.5 border border-hairlineLight group-hover:border-accent group-hover:bg-accent group-hover:text-white font-mono text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-2 cursor-pointer">
+                                <span>START A PROJECT</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 / THE PROCESS SECTION (3-Step Architectural Grid) -->
+        <section id="process" class="border-b border-hairline py-20 sm:py-28 bg-surface/30">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+                <div class="pb-10 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <span class="font-mono text-xs text-volt uppercase tracking-widest block mb-3">05 /PROCESS — METHODOLOGY</span>
+                        <h2 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-offwhite uppercase">
+                            Execution Blueprint
+                        </h2>
+                    </div>
+                    <p class="font-mono text-xs text-muted uppercase tracking-wider">
+                        // STRUCTURED ENGINEERING LIFECYCLE
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 border-x border-b border-hairline divide-y md:divide-y-0 md:divide-x divide-hairline bg-obsidian">
+                    <!-- Step 01 -->
+                    <div class="p-8 sm:p-10 flex flex-col justify-between gap-8 hover:bg-surface transition-colors">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-accent font-bold">PHASE 01</span>
+                            <i data-lucide="scan-search" class="w-5 h-5 text-muted"></i>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="font-display text-2xl font-bold text-offwhite">
+                                01 / Discover &amp; Audit
+                            </h3>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Mapping existing physical and virtual network topologies, identifying single points of failure, auditing firewall rules, and assessing current security posture.
+                            </p>
+                        </div>
+                        <div class="font-mono text-[11px] text-muted border-t border-hairline pt-4">
+                            OUTPUT: TOPOLOGY MAP &amp; RISK MATRIX
+                        </div>
+                    </div>
+
+                    <!-- Step 02 -->
+                    <div class="p-8 sm:p-10 flex flex-col justify-between gap-8 hover:bg-surface transition-colors">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-volt font-bold">PHASE 02</span>
+                            <i data-lucide="layers" class="w-5 h-5 text-muted"></i>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="font-display text-2xl font-bold text-offwhite">
+                                02 / Architect &amp; Harden
+                            </h3>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Designing zero-lock-in, resilient open-source infrastructure, segmented VLAN architectures, Zero-Trust ingress tunnels, and clean, maintainable web codebases.
+                            </p>
+                        </div>
+                        <div class="font-mono text-[11px] text-muted border-t border-hairline pt-4">
+                            OUTPUT: HARDENED INFRA &amp; IAC CONFIGS
+                        </div>
+                    </div>
+
+                    <!-- Step 03 -->
+                    <div class="p-8 sm:p-10 flex flex-col justify-between gap-8 hover:bg-surface transition-colors">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-accent font-bold">PHASE 03</span>
+                            <i data-lucide="activity" class="w-5 h-5 text-muted"></i>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="font-display text-2xl font-bold text-offwhite">
+                                03 / Deploy &amp; Observe
+                            </h3>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Launching into production with zero-downtime cutovers, real-time PRTG/Wazuh telemetry, automated webhook alerts, and complete SOP documentation.
+                            </p>
+                        </div>
+                        <div class="font-mono text-[11px] text-muted border-t border-hairline pt-4">
+                            OUTPUT: LIVE TELEMETRY &amp; RUNBOOK SOP
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 / ABOUT ME, EXPERIENCE TIMELINE & PROFICIENCY -->
+        <section id="about" class="border-b border-hairline py-20 sm:py-28">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+                
+                <!-- Editorial Split Statement -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-16 border-b border-hairline">
+                    <div class="lg:col-span-4">
+                        <span class="font-mono text-xs text-accent uppercase tracking-widest block mb-3">04 /ABOUT — PROFILE</span>
+                        <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-offwhite uppercase">
+                            Engineering &amp; Academia
+                        </h2>
+                    </div>
+                    <div class="lg:col-span-8 space-y-5 text-base sm:text-lg text-muted leading-relaxed">
+                        <p class="text-offwhite font-medium text-xl sm:text-2xl leading-snug">
+                            Bridging real-world enterprise IT infrastructure operations with formal computer science and Information Technology education.
+                        </p>
+                        <p>
+                            I am <strong class="text-offwhite font-semibold">Fajar Dwi Putra</strong> (<span class="font-mono text-accent">Deon2817</span>), an IT Infrastructure &amp; R&amp;D Engineer based in South Jakarta. Alongside managing multi-site networks, virtualization clusters, and security monitoring in production environments, I am pursuing my Bachelor of Science in Information Technology at <strong class="text-offwhite font-semibold">Institut Teknologi Tangerang Selatan (ITTS)</strong>.
+                        </p>
+                        <p>
+                            This dual track enables me to design systems from first principles—understanding packet-level routing, Linux kernel hardening, and container orchestration while building clean, user-centric web platforms and private AI automations.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Key Metrics Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 border-x border-b border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline bg-surface mb-16">
+                    <div class="p-8">
+                        <div class="font-display text-4xl sm:text-5xl font-bold text-offwhite mb-2">4+ <span class="text-accent">SITES</span></div>
+                        <div class="font-mono text-xs text-muted uppercase tracking-wider">// MULTI-SITE VLAN &amp; VPN SEGMENTED</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="font-display text-4xl sm:text-5xl font-bold text-offwhite mb-2">99.9<span class="text-volt">%</span></div>
+                        <div class="font-mono text-xs text-muted uppercase tracking-wider">// INFRASTRUCTURE UPTIME &amp; EWS FOCUS</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="font-display text-4xl sm:text-5xl font-bold text-offwhite mb-2">100<span class="text-accent">%</span></div>
+                        <div class="font-mono text-xs text-muted uppercase tracking-wider">// OPEN-SOURCE &amp; SELF-HOSTED AUTONOMY</div>
+                    </div>
+                </div>
+
+                <!-- Split Grid: Work Experience Timeline (Left 7) & Tech Stack Proficiency (Right 5) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Chronological Experience & Education Table -->
+                    <div class="lg:col-span-7">
+                        <div class="font-mono text-xs text-offwhite uppercase tracking-widest pb-4 border-b border-hairline mb-2">
+                            // EXPERIENCE &amp; EDUCATION LOG
+                        </div>
+                        <div class="divide-y divide-hairline border-b border-hairline">
+                            <!-- Entry 1 -->
+                            <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                <div class="sm:col-span-4 font-mono text-xs text-accent">
+                                    PRESENT // FULL-TIME
+                                </div>
+                                <div class="sm:col-span-8">
+                                    <h3 class="font-display text-lg font-bold text-offwhite">IT Infrastructure &amp; R&amp;D Engineer</h3>
+                                    <p class="font-mono text-xs text-muted mt-0.5">PT Lima Dua Satu Teknologi Mandiri</p>
+                                    <p class="text-sm text-muted mt-2 leading-relaxed">
+                                        Managing multi-site enterprise networking, Proxmox virtualization, PRTG/Zabbix observability, Wazuh SIEM security hardening, and internal R&amp;D automation pipelines.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Entry 2 -->
+                            <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                <div class="sm:col-span-4 font-mono text-xs text-volt">
+                                    2025 — PRESENT
+                                </div>
+                                <div class="sm:col-span-8">
+                                    <h3 class="font-display text-lg font-bold text-offwhite">QA &amp; Deployment Lead</h3>
+                                    <p class="font-mono text-xs text-muted mt-0.5">IndoKerja.id / PT Bintang Pitu Global</p>
+                                    <p class="text-sm text-muted mt-2 leading-relaxed">
+                                        Overseeing quality assurance, staging-to-production deployment workflows, server reliability, and feature validation for the IndoKerja.id career platform.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Entry 3 -->
+                            <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                <div class="sm:col-span-4 font-mono text-xs text-muted">
+                                    ONGOING // INDEPENDENT
+                                </div>
+                                <div class="sm:col-span-8">
+                                    <h3 class="font-display text-lg font-bold text-offwhite">Freelance Web &amp; Network Consultant</h3>
+                                    <p class="font-mono text-xs text-muted mt-0.5">Independent / TY Consulting &amp; Clients</p>
+                                    <p class="text-sm text-muted mt-2 leading-relaxed">
+                                        Delivering corporate websites, VLAN/router configurations, reverse-proxy SSL setups, and self-hosted automation systems for SMEs.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Entry 4: Education -->
+                            <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                <div class="sm:col-span-4 font-mono text-xs text-offwhite">
+                                    UNDERGRADUATE // B.SC.
+                                </div>
+                                <div class="sm:col-span-8">
+                                    <h3 class="font-display text-lg font-bold text-offwhite">B.Sc. in Information Technology</h3>
+                                    <p class="font-mono text-xs text-muted mt-0.5">Institut Teknologi Tangerang Selatan (ITTS)</p>
+                                    <p class="text-sm text-muted mt-2 leading-relaxed">
+                                        Focusing on computer networks, operating systems, cybersecurity principles, and software engineering methodologies.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Animated Tech Stack Proficiency Grid -->
+                    <div id="skills-panel" class="lg:col-span-5 bg-surface border border-hairline p-6 sm:p-8">
+                        <div class="flex items-center justify-between font-mono text-xs pb-4 mb-6 border-b border-hairline">
+                            <span class="text-offwhite uppercase tracking-widest">// TECHNICAL PROFICIENCY</span>
+                            <span class="text-volt">VERIFIED</span>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- Skill 1 -->
+                            <div>
+                                <div class="flex justify-between font-mono text-xs mb-2">
+                                    <span class="text-offwhite font-medium">Proxmox VE &amp; Linux Administration</span>
+                                    <span class="text-accent font-bold">96%</span>
+                                </div>
+                                <div class="w-full h-2 bg-obsidian border border-hairline overflow-hidden">
+                                    <div class="skill-bar h-full bg-accent transition-all duration-1000 ease-out" data-width="96%" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 2 -->
+                            <div>
+                                <div class="flex justify-between font-mono text-xs mb-2">
+                                    <span class="text-offwhite font-medium">Networking, VLAN &amp; MikroTik</span>
+                                    <span class="text-volt font-bold">95%</span>
+                                </div>
+                                <div class="w-full h-2 bg-obsidian border border-hairline overflow-hidden">
+                                    <div class="skill-bar h-full bg-volt transition-all duration-1000 ease-out" data-width="95%" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 3 -->
+                            <div>
+                                <div class="flex justify-between font-mono text-xs mb-2">
+                                    <span class="text-offwhite font-medium">Docker &amp; n8n Workflow Automation</span>
+                                    <span class="text-accent font-bold">92%</span>
+                                </div>
+                                <div class="w-full h-2 bg-obsidian border border-hairline overflow-hidden">
+                                    <div class="skill-bar h-full bg-accent transition-all duration-1000 ease-out" data-width="92%" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 4 -->
+                            <div>
+                                <div class="flex justify-between font-mono text-xs mb-2">
+                                    <span class="text-offwhite font-medium">Full-Stack Web Dev, QA &amp; Git</span>
+                                    <span class="text-volt font-bold">90%</span>
+                                </div>
+                                <div class="w-full h-2 bg-obsidian border border-hairline overflow-hidden">
+                                    <div class="skill-bar h-full bg-volt transition-all duration-1000 ease-out" data-width="90%" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 5 -->
+                            <div>
+                                <div class="flex justify-between font-mono text-xs mb-2">
+                                    <span class="text-offwhite font-medium">Cybersecurity, Wazuh SIEM &amp; Kali</span>
+                                    <span class="text-accent font-bold">88%</span>
+                                </div>
+                                <div class="w-full h-2 bg-obsidian border border-hairline overflow-hidden">
+                                    <div class="skill-bar h-full bg-accent transition-all duration-1000 ease-out" data-width="88%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Core Tags -->
+                        <div class="mt-8 pt-6 border-t border-hairline flex flex-wrap gap-1.5 font-mono text-[11px] text-muted">
+                            <span class="px-2 py-1 bg-obsidian border border-hairline text-offwhite">Debian/Ubuntu</span>
+                            <span class="px-2 py-1 bg-obsidian border border-hairline text-offwhite">WireGuard</span>
+                            <span class="px-2 py-1 bg-obsidian border border-hairline text-offwhite">Cloudflare</span>
+                            <span class="px-2 py-1 bg-obsidian border border-hairline text-offwhite">Ollama</span>
+                            <span class="px-2 py-1 bg-obsidian border border-hairline text-offwhite">PRTG/Zabbix</span>
+                            <span class="px-2 py-1 bg-obsidian border border-hairline text-offwhite">Tailwind CSS</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FREQUENTLY ASKED QUESTIONS (Editorial Accordion) -->
+        <section id="faq" class="border-b border-hairline py-20 sm:py-24">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <div class="lg:col-span-4">
+                        <span class="font-mono text-xs text-muted uppercase tracking-widest block mb-3">// FAQ — CLARIFICATIONS</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-offwhite uppercase">
+                            Frequently Asked Questions
+                        </h2>
+                        <p class="text-sm text-muted mt-3 leading-relaxed">
+                            Common questions regarding infrastructure engagements, self-hosted deployments, and technical collaboration.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-8 divide-y divide-hairline border-y border-hairline">
+                        <!-- FAQ 1 -->
+                        <div class="faq-item">
+                            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 cursor-pointer group">
+                                <span class="font-display text-lg sm:text-xl font-semibold text-offwhite group-hover:text-accent transition-colors">
+                                    01. Are you available for both remote consulting and on-site infrastructure deployments?
+                                </span>
+                                <span class="font-mono text-accent text-lg shrink-0 faq-icon">+</span>
+                            </button>
+                            <div class="faq-content hidden pb-5 text-sm sm:text-base text-muted leading-relaxed">
+                                Yes. For network configuration, Proxmox virtualization, Wazuh SIEM setup, n8n automations, and web development, I work remotely with secure VPN/SSH access. For physical rack cabling, switch/access point staging, and site audits within Greater Jakarta (Jabodetabek), on-site engagements are available.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="faq-item">
+                            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 cursor-pointer group">
+                                <span class="font-display text-lg sm:text-xl font-semibold text-offwhite group-hover:text-accent transition-colors">
+                                    02. Why prioritize self-hosted and open-source architectures over purely cloud SaaS?
+                                </span>
+                                <span class="font-mono text-accent text-lg shrink-0 faq-icon">+</span>
+                            </button>
+                            <div class="faq-content hidden pb-5 text-sm sm:text-base text-muted leading-relaxed">
+                                Self-hosted stacks (like Proxmox VE, Wazuh SIEM, n8n, and local Ollama LLMs) eliminate recurring per-seat SaaS subscription bloat, prevent sensitive operational data from leaving your perimeter, and give your organization complete architectural ownership without vendor lock-in.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="faq-item">
+                            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 cursor-pointer group">
+                                <span class="font-display text-lg sm:text-xl font-semibold text-offwhite group-hover:text-accent transition-colors">
+                                    03. What deliverables and documentation are provided after deployment?
+                                </span>
+                                <span class="font-mono text-accent text-lg shrink-0 faq-icon">+</span>
+                            </button>
+                            <div class="faq-content hidden pb-5 text-sm sm:text-base text-muted leading-relaxed">
+                                Every engagement includes clean network topology diagrams, IP/VLAN allocation tables, Docker Compose / Infrastructure-as-Code repositories, backup &amp; disaster recovery runbooks, and hands-on administrator handover training.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="faq-item">
+                            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 cursor-pointer group">
+                                <span class="font-display text-lg sm:text-xl font-semibold text-offwhite group-hover:text-accent transition-colors">
+                                    04. What is the typical timeline for a network overhaul, SIEM setup, or web platform?
+                                </span>
+                                <span class="font-mono text-accent text-lg shrink-0 faq-icon">+</span>
+                            </button>
+                            <div class="faq-content hidden pb-5 text-sm sm:text-base text-muted leading-relaxed">
+                                Focused automation pipelines or corporate web deployments typically take 1–2 weeks. Multi-site VLAN segmentation, Proxmox clustering, and full Wazuh SIEM + PRTG observability rollouts generally span 2–4 weeks depending on site count and endpoint volume.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 / CONTACT SECTION & INTERACTIVE INQUIRY FORM -->
+        <section id="contact" class="py-20 sm:py-28">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <!-- Left Column: Monumental Call To Action -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="font-mono text-xs text-accent uppercase tracking-widest block">06 /CONTACT — INITIATE</span>
+                        <h2 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-offwhite uppercase leading-[0.95]">
+                            Let's start building together<span class="text-accent">.</span>
+                        </h2>
+                        <p class="text-muted text-sm sm:text-base leading-relaxed">
+                            Have an infrastructure bottleneck, security compliance requirement, automation workflow, or full-stack web project? Send a brief below or connect directly.
+                        </p>
+
+                        <div class="pt-4 space-y-4 border-t border-hairline font-mono text-xs">
+                            <div>
+                                <span class="text-muted block mb-1">// DIRECT EMAIL</span>
+                                <button type="button" onclick="copyEmail('fajar@521talenta.com')" class="text-offwhite hover:text-accent text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+                                    <span>fajar@521talenta.com</span>
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                            <div>
+                                <span class="text-muted block mb-1">// GITHUB &amp; OPEN SOURCE</span>
+                                <a href="https://github.com/Deon2817" target="_blank" rel="noopener noreferrer" class="text-offwhite hover:text-volt text-sm font-semibold inline-flex items-center gap-2">
+                                    <span>github.com/Deon2817</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-muted block mb-1">// BASE OF OPERATIONS</span>
+                                <span class="text-offwhite text-sm">Jakarta, Indonesia (GMT+7 / WIB)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Brutalist Swiss-Grid Inquiry Form -->
+                    <div class="lg:col-span-7 bg-surface border border-hairline p-6 sm:p-10">
+                        <form id="project-inquiry-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <!-- Name -->
+                                <div>
+                                    <label for="client-name" class="block font-mono text-xs text-muted uppercase tracking-wider mb-2">01 / YOUR NAME *</label>
+                                    <input type="text" id="client-name" required placeholder="e.g. Budi Santoso" class="w-full bg-obsidian border border-hairline focus:border-accent px-4 py-3 text-sm text-offwhite placeholder-muted/50 outline-none transition-colors">
+                                </div>
+                                <!-- Email -->
+                                <div>
+                                    <label for="client-email" class="block font-mono text-xs text-muted uppercase tracking-wider mb-2">02 / EMAIL ADDRESS *</label>
+                                    <input type="email" id="client-email" required placeholder="budi@company.co.id" class="w-full bg-obsidian border border-hairline focus:border-accent px-4 py-3 text-sm text-offwhite placeholder-muted/50 outline-none transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <!-- Service Interest Dropdown -->
+                                <div>
+                                    <label for="service-interest" class="block font-mono text-xs text-muted uppercase tracking-wider mb-2">03 / SERVICE INTEREST</label>
+                                    <select id="service-interest" class="w-full bg-obsidian border border-hairline focus:border-accent px-4 py-3 text-sm text-offwhite outline-none transition-colors">
+                                        <option value="Network & Infrastructure Engineering">01 / Network &amp; Infrastructure Engineering</option>
+                                        <option value="Cybersecurity & SIEM Hardening">02 / Cybersecurity &amp; SIEM Hardening</option>
+                                        <option value="Self-Hosted AI & Web Development">03 / Self-Hosted AI &amp; Web Development</option>
+                                        <option value="Technical Consultation / Collaboration">04 / Technical Consultation / Collaboration</option>
+                                    </select>
+                                </div>
+                                <!-- Scope / Engagement Type -->
+                                <div>
+                                    <label for="project-scope" class="block font-mono text-xs text-muted uppercase tracking-wider mb-2">04 / ENGAGEMENT SCOPE</label>
+                                    <select id="project-scope" class="w-full bg-obsidian border border-hairline focus:border-accent px-4 py-3 text-sm text-offwhite outline-none transition-colors">
+                                        <option value="Single Deployment / Audit">Single Deployment / Audit</option>
+                                        <option value="Multi-Site Infrastructure Rollout">Multi-Site Infrastructure Rollout</option>
+                                        <option value="Full-Stack Web / Automation Build">Full-Stack Web / Automation Build</option>
+                                        <option value="Retainer / Advisory">Ongoing Retainer / Advisory</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Project Details -->
+                            <div>
+                                <label for="project-details" class="block font-mono text-xs text-muted uppercase tracking-wider mb-2">05 / PROJECT BRIEF &amp; OBJECTIVES *</label>
+                                <textarea id="project-details" rows="4" required placeholder="Describe your current network setup, security goals, or software requirements..." class="w-full bg-obsidian border border-hairline focus:border-accent px-4 py-3 text-sm text-offwhite placeholder-muted/50 outline-none transition-colors resize-none"></textarea>
+                            </div>
+
+                            <!-- Submit & Instant Visual Confirmation -->
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                                <button type="submit" class="px-8 py-4 bg-accent hover:bg-offwhite text-white hover:text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors inline-flex items-center justify-center gap-2.5 cursor-pointer">
+                                    <span>TRANSMIT INQUIRY</span>
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                                <span class="font-mono text-[11px] text-muted">RESPONSE TIME: &lt; 24 HOURS</span>
+                            </div>
+
+                            <!-- Inline Form Confirmation Banner -->
+                            <div id="form-confirmation" class="hidden p-4 bg-obsidian border border-volt text-xs font-mono space-y-1">
+                                <div class="text-volt font-bold flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                    <span>TRANSMISSION LOGGED // READY FOR DISPATCH</span>
+                                </div>
+                                <p id="form-confirmation-text" class="text-muted"></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- EDITORIAL FOOTER -->
+    <footer class="border-t border-hairline bg-obsidian py-10">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 font-mono text-xs text-muted">
+            <div class="flex items-center gap-3">
+                <span class="text-offwhite font-bold">FAJAR_</span>
+                <span>&copy; 2026 FAJAR DWI PUTRA (DEON2817). ALL RIGHTS RESERVED.</span>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="https://github.com/Deon2817" target="_blank" rel="noopener noreferrer" class="hover:text-offwhite transition-colors">GITHUB</a>
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-offwhite transition-colors">LINKEDIN</a>
+                <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-3 py-1.5 border border-hairline hover:border-accent text-offwhite hover:text-accent transition-colors flex items-center gap-1.5 cursor-pointer">
+                    <span>BACK TO TOP</span>
+                    <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJECT CASE STUDY MODAL (Interactive Architecture Inspector) -->
+    <div id="project-modal" class="fixed inset-0 z-50 bg-obsidian/90 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6">
+        <div class="bg-surface border border-hairlineLight max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-hairline font-mono text-xs">
+                <span id="modal-tag" class="text-accent font-bold">// CASE STUDY</span>
+                <button type="button" onclick="closeProjectModal()" class="px-2.5 py-1 border border-hairline hover:border-offwhite text-offwhite flex items-center gap-1 cursor-pointer">
+                    <span>ESC / CLOSE</span>
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-5">
+                <div class="flex items-center justify-between font-mono text-xs text-muted">
+                    <span id="modal-year">YEAR: 2026</span>
+                    <span id="modal-scope" class="text-volt">PRODUCTION</span>
+                </div>
+                <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-offwhite">
+                    Project Title
+                </h3>
+                <p id="modal-summary" class="text-sm sm:text-base text-muted leading-relaxed">
+                    Summary text.
+                </p>
+
+                <div class="bg-obsidian border border-hairline p-4 sm:p-5 space-y-3">
+                    <div class="font-mono text-xs text-offwhite uppercase tracking-wider">// ARCHITECTURAL HIGHLIGHTS</div>
+                    <ul id="modal-highlights" class="space-y-2 text-xs sm:text-sm text-muted font-mono">
+                        <!-- Populated via JS -->
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="font-mono text-xs text-muted uppercase tracking-wider mb-2.5">// STACK &amp; PROTOCOLS</div>
+                    <div id="modal-stack" class="flex flex-wrap gap-2 font-mono text-xs text-offwhite">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+                    <a href="https://github.com/Deon2817" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-offwhite text-obsidian hover:bg-accent hover:text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2">
+                        <span>VIEW ON GITHUB</span>
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                    </a>
+                    <button type="button" onclick="closeProjectModal(); selectServiceAndScroll('Network & Infrastructure Engineering');" class="font-mono text-xs text-accent hover:underline cursor-pointer">
+                        REQUEST SIMILAR ARCHITECTURE &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTERACTIVITY -->
+    <script>
+        // Project Case Study Data for Modal Inspection
+        const projectDetailsData = [
+            {
+                tag: "// NETWORK ARCHITECTURE",
+                year: "YEAR: 2026",
+                scope: "4 FACILITIES // PRODUCTION",
+                title: "Multi-Site Enterprise Network & VLAN Architecture",
+                summary: "Designed and deployed an end-to-end multi-site network infrastructure connecting 4 operational facilities with strict Layer 2/3 VLAN isolation, automated dual-WAN failover, and encrypted site-to-site VPN tunnels.",
+                highlights: [
+                    "+ Segmented corporate, guest, IoT/CCTV, and server management traffic across dedicated VLANs.",
+                    "+ Configured MikroTik core routing with automated ISP failover and QoS traffic shaping.",
+                    "+ Unified wireless roaming and switch port security across UniFi, TP-Link JetStream, and Ruijie devices."
+                ],
+                stack: ["MikroTik RouterOS", "UniFi Controller", "TP-Link JetStream", "Ruijie Networks", "VLAN / IPSec VPN"]
+            },
+            {
+                tag: "// OBSERVABILITY & SIEM",
+                year: "YEAR: 2026",
+                scope: "ENTERPRISE EWS // 99.9% UPTIME",
+                title: "Unified Observability & EWS Platform",
+                summary: "Built a centralized Early Warning System (EWS) consolidating virtualization health, bandwidth telemetry, and security event correlation into a single operational pane.",
+                highlights: [
+                    "+ Virtualized core services on Proxmox VE with automated snapshot retention policies.",
+                    "+ Deployed PRTG and Zabbix SNMP sensors for real-time link latency, CPU/RAM, and UPS power alerts.",
+                    "+ Integrated Wazuh SIEM/XDR agents across Linux and Windows endpoints for file integrity and intrusion detection."
+                ],
+                stack: ["Proxmox VE", "PRTG Network Monitor", "Zabbix", "Wazuh SIEM/XDR", "SNMPv3 / Syslog"]
+            },
+            {
+                tag: "// SELF-HOSTED AI & AUTOMATION",
+                year: "YEAR: 2026",
+                scope: "HOMELAB & R&D // ZERO CLOUD LOCK-IN",
+                title: "Self-Hosted AI & Automation Engine",
+                summary: "Engineered a privacy-first local AI and workflow automation stack running inside containerized Linux environments without relying on external paid LLM APIs.",
+                highlights: [
+                    "+ Orchestrated multi-step webhook and alert triage workflows using self-hosted n8n.",
+                    "+ Integrated local Ollama Qwen LLM inference and Kokoro neural TTS for automated voice/text summaries.",
+                    "+ Exposed internal endpoints securely via Zero-Trust Cloudflare Tunnels with zero open router ports."
+                ],
+                stack: ["n8n", "Ollama (Qwen)", "Kokoro TTS", "Docker Compose", "Cloudflare Tunnel"]
+            },
+            {
+                tag: "// FULL-STACK & DEPLOYMENT QA",
+                year: "YEAR: 2025 — 2026",
+                scope: "PRODUCTION WEB PLATFORMS",
+                title: "IndoKerja.id & TY Consulting Web Platforms",
+                summary: "Directed technical quality assurance, production server deployment, reverse-proxy hardening, and web engineering for IndoKerja.id and TY Consulting.",
+                highlights: [
+                    "+ Structured end-to-end QA test cases covering authentication, job filtering, and mobile responsiveness.",
+                    "+ Hardened Nginx reverse proxy headers, automated TLS certificates, and optimized asset caching.",
+                    "+ Streamlined Git release workflows for zero-downtime production updates."
+                ],
+                stack: ["Full-Stack QA", "Nginx Reverse Proxy", "SSL/TLS Hardening", "Git Workflows", "Web Performance"]
+            },
+            {
+                tag: "// OFFENSIVE SECURITY & HARDENING",
+                year: "YEAR: 2026",
+                scope: "PURPLE-TEAM LAB & COMPLIANCE",
+                title: "Kali Linux Offensive Security & Recon Lab",
+                summary: "Constructed an isolated virtualized security range to validate defensive SIEM rules against real-world reconnaissance and privilege escalation techniques.",
+                highlights: [
+                    "+ Conducted structured Nmap service enumeration and vulnerability assessments from Kali Linux.",
+                    "+ Applied HTB Academy offensive testing methodologies to audit web applications and SSH configurations.",
+                    "+ Tuned Wazuh active-response rules and endpoint privilege controls aligned with UU PDP readiness."
+                ],
+                stack: ["Kali Linux", "Nmap Reconnaissance", "HTB Academy", "Wazuh Active Response", "Endpoint Hardening"]
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+            startJakartaClock();
+            initOverlayMenu();
+            initWorkFilters();
+            initSkillBarsObserver();
+            initFaqAccordion();
+            initInquiryForm();
+        });
+
+        // 1. Live Ticking Jakarta (Asia/Jakarta - WIB) Clock
+        function startJakartaClock() {
+            const clockEl = document.getElementById('jakarta-clock');
+            if (!clockEl) return;
+
+            function updateClock() {
+                try {
+                    const now = new Date();
+                    const formatter = new Intl.DateTimeFormat('en-GB', {
+                        timeZone: 'Asia/Jakarta',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: false
+                    });
+                    clockEl.textContent = `JKT ${formatter.format(now)} WIB`;
+                } catch (e) {
+                    const now = new Date();
+                    clockEl.textContent = `JKT ${now.toTimeString().slice(0, 8)} WIB`;
+                }
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        // 2. Full-Screen Editorial Overlay Menu
+        function initOverlayMenu() {
+            const menu = document.getElementById('fullscreen-menu');
+            const openBtn = document.getElementById('menu-open-btn');
+            const closeBtn = document.getElementById('menu-close-btn');
+            const navLinks = document.querySelectorAll('.overlay-nav-link');
+
+            if (!menu || !openBtn || !closeBtn) return;
+
+            const openMenu = () => {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeMenu = () => {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            openBtn.addEventListener('click', openMenu);
+            closeBtn.addEventListener('click', closeMenu);
+            navLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeMenu();
+                    closeProjectModal();
+                }
+            });
+        }
+
+        // 3. Interactive Selected Works Category Filter
+        function initWorkFilters() {
+            const filterBtns = document.querySelectorAll('.work-filter-btn');
+            const workCards = document.querySelectorAll('.work-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-offwhite', 'text-obsidian', 'font-bold', 'active');
+                        b.classList.add('bg-surface', 'text-muted', 'border', 'border-hairline');
+                    });
+
+                    btn.classList.remove('bg-surface', 'text-muted', 'border', 'border-hairline');
+                    btn.classList.add('bg-offwhite', 'text-obsidian', 'font-bold', 'active');
+
+                    workCards.forEach(card => {
+                        const categories = card.getAttribute('data-category').split(' ');
+                        if (filter === 'all' || categories.includes(filter)) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        }
+
+        // 4. Project Case Study Modal Controls
+        function openProjectModal(index) {
+            const modal = document.getElementById('project-modal');
+            const data = projectDetailsData[index];
+            if (!modal || !data) return;
+
+            document.getElementById('modal-tag').textContent = data.tag;
+            document.getElementById('modal-year').textContent = data.year;
+            document.getElementById('modal-scope').textContent = data.scope;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-summary').textContent = data.summary;
+
+            const highlightsEl = document.getElementById('modal-highlights');
+            highlightsEl.innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
+
+            const stackEl = document.getElementById('modal-stack');
+            stackEl.innerHTML = data.stack.map(tech => `<span class="px-2.5 py-1 bg-obsidian border border-hairline">${tech}</span>`).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking backdrop
+        document.getElementById('project-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') {
+                closeProjectModal();
+            }
+        });
+
+        // 5. Animated Tech Stack Proficiency Bars on Scroll
+        function initSkillBarsObserver() {
+            const skillsPanel = document.getElementById('skills-panel');
+            const bars = document.querySelectorAll('.skill-bar');
+            if (!skillsPanel || !bars.length) return;
+
+            const animateBars = () => {
+                bars.forEach(bar => {
+                    const targetWidth = bar.getAttribute('data-width');
+                    bar.style.width = targetWidth;
+                });
+            };
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animateBars();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.25 });
+                observer.observe(skillsPanel);
+            } else {
+                animateBars();
+            }
+        }
+
+        // 6. FAQ Accordion
+        function initFaqAccordion() {
+            const triggers = document.querySelectorAll('.faq-trigger');
+            triggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const item = trigger.parentElement;
+                    const content = item.querySelector('.faq-content');
+                    const icon = item.querySelector('.faq-icon');
+                    const isOpen = !content.classList.contains('hidden');
+
+                    // Close all other items for clean editorial rhythm
+                    document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                    document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+
+                    if (!isOpen) {
+                        content.classList.remove('hidden');
+                        icon.textContent = '−';
+                    }
+                });
+            });
+        }
+
+        // 7. Helper: Pre-select Service in Contact Form & Smooth Scroll
+        function selectServiceAndScroll(serviceName) {
+            const selectEl = document.getElementById('service-interest');
+            const contactSection = document.getElementById('contact');
+            if (selectEl) {
+                selectEl.value = serviceName;
+            }
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 8. Interactive Inquiry Form Handler
+        function initInquiryForm() {
+            const form = document.getElementById('project-inquiry-form');
+            const confirmation = document.getElementById('form-confirmation');
+            const confirmationText = document.getElementById('form-confirmation-text');
+            if (!form) return;
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('client-name').value.trim();
+                const email = document.getElementById('client-email').value.trim();
+                const service = document.getElementById('service-interest').value;
+                const scope = document.getElementById('project-scope').value;
+
+                confirmationText.textContent = `Thank you, ${name} (${email}). Your inquiry for "${service}" [${scope}] has been formatted and logged. You can also reach out directly at fajar@521talenta.com.`;
+                confirmation.classList.remove('hidden');
+
+                showToast('INQUIRY TRANSMITTED', `Brief logged for ${service}.`);
+                form.reset();
+            });
+        }
+
+        // 9. Copy Email to Clipboard (iFrame-safe execCommand) & Custom Toast
+        let toastTimer;
+        function copyEmail(emailAddress) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = emailAddress;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('EMAIL COPIED TO CLIPBOARD', `${emailAddress} is ready to paste.`);
+            } catch (err) {
+                showToast('DIRECT CONTACT EMAIL', emailAddress);
+            }
+        }
+
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            const titleEl = document.getElementById('toast-title');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast) return;
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-28', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-28', 'opacity-0');
+            }, 3400);
+        }
+    </script>
+</body>
+</html>
