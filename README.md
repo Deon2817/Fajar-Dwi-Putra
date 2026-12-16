@@ -1,6 +1,10 @@
 # Fajar Dwi Putra Personal Portfolio
 
-Portfolio statis modular untuk Fajar Dwi Putra / Deon2817. Project ini dibuat ulang dari single `index.html` menjadi struktur project yang lebih rapi dan mudah dijalankan di laptop lain.
+Portfolio statis modular untuk **Fajar Dwi Putra / Deon2817** — IT Infrastructure & R&D Engineer. Project ini direstrukturisasi dari single `index.html` menjadi struktur project yang lebih rapi dan mudah dijalankan di laptop lain.
+
+- **Primary role:** IT Infra & R&D Engineer
+- **Academic track:** Institut Teknologi Tangerang Selatan (ITTS) — B.Sc. Information Technology
+- **Fokus:** multi-site networking, Proxmox VE, Wazuh SIEM, n8n + local Ollama, dan web deployment
 
 ## Menjalankan di lokal
 
@@ -34,7 +38,8 @@ app/
   Http/Controllers/     Placeholder jika nanti migrasi ke backend
 bootstrap/              Inisialisasi interaksi browser
 config/                 Konfigurasi aplikasi/site
-public/                 Aset publik statis, termasuk config browser CDNesources/
+public/                 Aset publik statis, termasuk config browser CDN
+resources/
   css/                  Source CSS
   js/                   Source JavaScript dan komponen UI
 routes/                 Daftar section/navigasi halaman
@@ -47,10 +52,13 @@ package.json            Script dan dependency Node.js
 
 ## File penting
 
-- `app/Data/portfolio.js` — konten utama portfolio.
+- `app/Data/portfolio.js` — konten utama portfolio (hero, works, services, about, FAQ). Academic track ITTS ada di `hero.specs`.
 - `resources/js/components/` — komponen tampilan.
 - `bootstrap/app.js` — menu, filter, modal, form, toast, dan animasi skill bar.
 - `resources/css/app.css` — style custom.
 - `routes/web.js` — daftar navigasi section.
 - `config/site.js` — identitas website.
 
+## Deploy
+
+Jalankan `npm run build`, lalu deploy isi folder `dist/` ke hosting statis atau GitHub Pages (misalnya melalui branch `gh-pages`).
