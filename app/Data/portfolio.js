@@ -4,7 +4,7 @@
   summary: 'Fajar Dwi Putra combines enterprise multi-site infrastructure operations at PT Lima Dua Satu Teknologi Mandiri with formal Information Technology studies at ITTS. The work centers on open-source autonomy, Zero-Trust hardening, and high-availability systems.',
   specs: [
     ['Primary role', 'IT Infra & R&D Engineer'],
-    ['Academic track', 'B.Sc. Info. Technology (ITTS)'],
+    ['Academic track', 'Institut Teknologi Tangerang Selatan (ITTS)'],
     ['Core stack', 'Proxmox / MikroTik / Docker'],
     ['Security & SIEM', 'Wazuh / Kali / UU PDP Ready'],
     ['Automation & AI', 'n8n + Local Ollama LLMs'],
