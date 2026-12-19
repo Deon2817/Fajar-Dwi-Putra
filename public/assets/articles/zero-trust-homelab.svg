@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Zero-trust homelab tunnel architecture diagram">
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1E1E1E" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141414"/>
+      <stop offset="1" stop-color="#0D0D0D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#0A0A0A"/>
+  <rect width="1200" height="675" fill="url(#grid)" opacity="0.8"/>
+
+  <g font-family="'JetBrains Mono', 'Courier New', monospace">
+    <rect x="48" y="40" width="18" height="18" fill="#FF4D00"/>
+    <text x="80" y="56" fill="#FF4D00" font-size="18" font-weight="700" letter-spacing="3">FIG. 01 // ZERO-TRUST ACCESS</text>
+    <text x="1152" y="56" fill="#8E8E93" font-size="16" text-anchor="end" letter-spacing="2">SYS.ACCESS // TUNNEL</text>
+    <line x1="48" y1="78" x2="1152" y2="78" stroke="#2B2B2B" stroke-width="1.5"/>
+
+    <text x="70" y="140" fill="#8E8E93" font-size="14" letter-spacing="2">// INTERNAL SERVICES</text>
+
+    <g>
+      <rect x="70" y="166" width="286" height="94" fill="url(#panel)" stroke="#2B2B2B" stroke-width="1.5"/>
+      <rect x="70" y="166" width="6" height="94" fill="#FF4D00"/>
+      <text x="96" y="204" fill="#F4F4F5" font-size="21" font-weight="700">PROXMOX VE</text>
+      <text x="96" y="232" fill="#8E8E93" font-size="14">CORES // VMs // SNAPSHOTS</text>
+    </g>
+    <g>
+      <rect x="70" y="286" width="286" height="94" fill="url(#panel)" stroke="#2B2B2B" stroke-width="1.5"/>
+      <rect x="70" y="286" width="6" height="94" fill="#E5FF00"/>
+      <text x="96" y="324" fill="#F4F4F5" font-size="21" font-weight="700">N8N WORKFLOWS</text>
+      <text x="96" y="352" fill="#8E8E93" font-size="14">WEBHOOKS // ALERT TRIAGE</text>
+    </g>
+    <g>
+      <rect x="70" y="406" width="286" height="94" fill="url(#panel)" stroke="#2B2B2B" stroke-width="1.5"/>
+      <rect x="70" y="406" width="6" height="94" fill="#FF4D00"/>
+      <text x="96" y="444" fill="#F4F4F5" font-size="21" font-weight="700">OLLAMA + WAZUH</text>
+      <text x="96" y="472" fill="#8E8E93" font-size="14">LOCAL LLM // SIEM LOGS</text>
+    </g>
+
+    <g stroke="#FF4D00" stroke-width="2" stroke-dasharray="7 6" fill="none">
+      <path d="M356 213 H 452"/>
+      <path d="M356 333 H 452"/>
+      <path d="M356 453 H 452"/>
+    </g>
+    <circle cx="452" cy="213" r="4" fill="#FF4D00"/>
+    <circle cx="452" cy="333" r="4" fill="#FF4D00"/>
+    <circle cx="452" cy="453" r="4" fill="#FF4D00"/>
+
+    <rect x="452" y="176" width="292" height="312" fill="#0D0D0D" stroke="#FF4D00" stroke-width="2"/>
+    <rect x="468" y="192" width="260" height="280" fill="none" stroke="#2B2B2B" stroke-width="1"/>
+    <text x="598" y="228" fill="#FF4D00" font-size="14" letter-spacing="3" text-anchor="middle">// TUNNEL GATE</text>
+    <text x="598" y="286" fill="#F4F4F5" font-size="30" font-weight="700" text-anchor="middle">CLOUDFLARE</text>
+    <text x="598" y="322" fill="#F4F4F5" font-size="30" font-weight="700" text-anchor="middle">TUNNEL</text>
+    <line x1="500" y1="350" x2="696" y2="350" stroke="#2B2B2B" stroke-width="1.5"/>
+    <text x="598" y="382" fill="#E5FF00" font-size="15" text-anchor="middle" letter-spacing="2">OUTBOUND ONLY</text>
+    <text x="598" y="408" fill="#8E8E93" font-size="14" text-anchor="middle">IDENTITY POLICY PER SERVICE</text>
+    <text x="598" y="434" fill="#8E8E93" font-size="14" text-anchor="middle">NO INBOUND PORTS</text>
+
+    <line x1="744" y1="332" x2="872" y2="332" stroke="#E5FF00" stroke-width="2"/>
+    <path d="M862 323 L 874 332 L 862 341" fill="none" stroke="#E5FF00" stroke-width="2"/>
+    <circle cx="806" cy="332" r="9" fill="#0A0A0A" stroke="#E5FF00" stroke-width="2"/>
+    <path d="M802 332 l 3 3 l 6 -7" fill="none" stroke="#E5FF00" stroke-width="2"/>
+
+    <rect x="874" y="232" width="266" height="200" fill="url(#panel)" stroke="#2B2B2B" stroke-width="1.5"/>
+    <rect x="874" y="232" width="266" height="6" fill="#E5FF00"/>
+    <text x="900" y="278" fill="#8E8E93" font-size="14" letter-spacing="2">// REMOTE ACCESS</text>
+    <text x="900" y="318" fill="#F4F4F5" font-size="23" font-weight="700">ADMIN / READER</text>
+    <text x="900" y="354" fill="#8E8E93" font-size="14">VERIFY IDENTITY</text>
+    <text x="900" y="380" fill="#8E8E93" font-size="14">CHECK DEVICE POSTURE</text>
+    <rect x="900" y="396" width="178" height="26" fill="#0A0A0A" stroke="#E5FF00"/>
+    <text x="912" y="414" fill="#E5FF00" font-size="13" letter-spacing="1">ACCESS GRANTED</text>
+
+    <rect x="48" y="572" width="1104" height="62" fill="#0D0D0D" stroke="#2B2B2B" stroke-width="1.5"/>
+    <text x="72" y="609" fill="#F4F4F5" font-size="17" font-weight="700" letter-spacing="1">ROUTER: ALL INBOUND PORTS CLOSED</text>
+    <circle cx="888" cy="603" r="5" fill="#E5FF00"/>
+    <text x="904" y="609" fill="#E5FF00" font-size="16" letter-spacing="2">0 OPEN PORTS // VERIFIED</text>
+  </g>
+</svg>

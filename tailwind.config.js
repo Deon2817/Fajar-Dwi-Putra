@@ -1,12 +1,20 @@
-﻿window.tailwind = window.tailwind || {};
-window.tailwind.config = {
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    './index.html',
+    './resources/js/**/*.js',
+    './bootstrap/**/*.js',
+    './app/**/*.js',
+    './config/**/*.js',
+    './routes/**/*.js',
+  ],
   darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
-        display: ['Space Grotesk', 'sans-serif'],
-        sans: ['Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        display: ['Space Grotesk Variable', 'Space Grotesk', 'sans-serif'],
+        sans: ['Inter Variable', 'Inter', 'sans-serif'],
+        mono: ['JetBrains Mono Variable', 'JetBrains Mono', 'monospace'],
       },
       colors: {
         obsidian: '#0A0A0A',
@@ -30,4 +38,5 @@ window.tailwind.config = {
       },
     },
   },
+  plugins: [],
 };

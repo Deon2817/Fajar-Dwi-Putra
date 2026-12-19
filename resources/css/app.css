@@ -1,4 +1,8 @@
-﻿body {
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
   background-color: #0a0a0a;
   color: #f4f4f5;
   background-image:
@@ -9,6 +13,19 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+/* Indikator fokus keyboard yang konsisten untuk seluruh kontrol interaktif. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #ff4d00 !important;
+  outline-offset: 2px;
 }
 
 .monumental-title {
@@ -43,6 +60,33 @@ html {
   transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
 }
 
+.hero-caret {
+  animation: hero-caret-blink 1s step-end infinite;
+}
+
+@keyframes hero-caret-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.menu-overlay {
+  background-color: rgba(10, 10, 10, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .menu-overlay {
+    background-color: rgba(10, 10, 10, 0.96);
+  }
+}
+
 .skill-bar {
   width: 0;
 }
@@ -71,5 +115,10 @@ html {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero-caret {
+    animation: none !important;
+    opacity: 1;
   }
 }

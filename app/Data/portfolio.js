@@ -139,6 +139,8 @@ export const about = {
     ['Ongoing // Independent', 'Freelance Web & Network Consultant', 'Independent / TY Consulting & Clients', 'Delivering corporate websites, VLAN/router configurations, reverse-proxy SSL setups, and self-hosted automation.'],
     ['Undergraduate // B.Sc.', 'B.Sc. in Information Technology', 'Institut Teknologi Tangerang Selatan', 'Focusing on computer networks, operating systems, cybersecurity principles, and software engineering.'],
   ],
+  // Tag stack About dipisahkan dari komponen agar konten tetap terpusat di app/Data (FR-DS-03).
+  stackTags: ['Debian/Ubuntu', 'WireGuard', 'Cloudflare', 'Ollama', 'PRTG/Zabbix', 'Tailwind CSS'],
   skills: [
     ['Proxmox VE & Linux Administration', 96],
     ['Networking, VLAN & MikroTik', 95],

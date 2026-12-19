@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Alert triage sequence across n8n, Ollama, and Kokoro TTS">
+  <defs>
+    <pattern id="grid8" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1E1E1E" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#0A0A0A"/>
+  <rect width="1200" height="675" fill="url(#grid8)" opacity="0.8"/>
+
+  <g font-family="'JetBrains Mono', 'Courier New', monospace">
+    <rect x="48" y="40" width="18" height="18" fill="#E5FF00"/>
+    <text x="80" y="56" fill="#FF4D00" font-size="18" font-weight="700" letter-spacing="3">FIG. 08 // ALERT TRIAGE SEQUENCE</text>
+    <text x="1152" y="56" fill="#8E8E93" font-size="16" text-anchor="end" letter-spacing="2">PIPE.TRACE // LOCAL ONLY</text>
+    <line x1="48" y1="78" x2="1152" y2="78" stroke="#2B2B2B" stroke-width="1.5"/>
+
+    <line x1="152" y1="150" x2="152" y2="574" stroke="#2B2B2B" stroke-width="2"/>
+
+    <g>
+      <circle cx="152" cy="176" r="10" fill="#0A0A0A" stroke="#FF4D00" stroke-width="2"/>
+      <text x="190" y="170" fill="#8E8E93" font-size="12" letter-spacing="2">T+00.0s // EVENT</text>
+      <text x="190" y="200" fill="#F4F4F5" font-size="21" font-weight="700">WAZUH RULE 5710 TRIGGERED</text>
+      <text x="190" y="226" fill="#8E8E93" font-size="13">SSH brute-force pattern detected on edge endpoint</text>
+    </g>
+
+    <g>
+      <circle cx="152" cy="286" r="10" fill="#0A0A0A" stroke="#FF4D00" stroke-width="2"/>
+      <text x="190" y="280" fill="#8E8E93" font-size="12" letter-spacing="2">T+00.4s // ORCHESTRATION</text>
+      <text x="190" y="310" fill="#F4F4F5" font-size="21" font-weight="700">N8N RECEIVES WEBHOOK</text>
+      <text x="190" y="336" fill="#8E8E93" font-size="13">Normalizes severity, source IP, asset, and rule metadata</text>
+    </g>
+
+    <g>
+      <circle cx="152" cy="396" r="10" fill="#0A0A0A" stroke="#E5FF00" stroke-width="2"/>
+      <text x="190" y="390" fill="#E5FF00" font-size="12" letter-spacing="2">T+01.2s // LOCAL INFERENCE</text>
+      <text x="190" y="420" fill="#F4F4F5" font-size="21" font-weight="700">OLLAMA QWEN SUMMARIZES</text>
+      <text x="190" y="446" fill="#8E8E93" font-size="13">"Repeated SSH failures from 10.10.20.44 — recommend temporary block"</text>
+    </g>
+
+    <g>
+      <circle cx="152" cy="506" r="10" fill="#0A0A0A" stroke="#FF4D00" stroke-width="2"/>
+      <text x="190" y="500" fill="#8E8E93" font-size="12" letter-spacing="2">T+02.0s // DELIVERY</text>
+      <text x="190" y="530" fill="#F4F4F5" font-size="21" font-weight="700">KOKORO TTS + INTERNAL REPORT</text>
+      <text x="190" y="556" fill="#8E8E93" font-size="13">Voice summary delivered to on-call channel + audit log entry</text>
+    </g>
+
+    <rect x="880" y="150" width="258" height="122" fill="#111111" stroke="#E5FF00" stroke-width="1.5"/>
+    <rect x="880" y="150" width="258" height="5" fill="#E5FF00"/>
+    <text x="902" y="190" fill="#E5FF00" font-size="12" letter-spacing="2">// BOUNDARY CHECK</text>
+    <text x="902" y="228" fill="#F4F4F5" font-size="24" font-weight="700">0 EXTERNAL</text>
+    <text x="902" y="258" fill="#F4F4F5" font-size="24" font-weight="700">LLM CALLS</text>
+
+    <rect x="880" y="310" width="258" height="234" fill="#0D0D0D" stroke="#2B2B2B" stroke-width="1.5"/>
+    <text x="902" y="346" fill="#8E8E93" font-size="12" letter-spacing="2">// RELIABILITY</text>
+    <text x="902" y="384" fill="#F4F4F5" font-size="14">retry: 3x exponential</text>
+    <text x="902" y="412" fill="#F4F4F5" font-size="14">dead-letter: enabled</text>
+    <text x="902" y="440" fill="#F4F4F5" font-size="14">audit: every step</text>
+    <text x="902" y="468" fill="#F4F4F5" font-size="14">data: stays internal</text>
+    <text x="902" y="510" fill="#FF4D00" font-size="12">SILENT DROP = FAILURE</text>
+
+    <text x="600" y="632" fill="#8E8E93" font-size="12" text-anchor="middle" letter-spacing="2">SENSITIVE ALERTS NEVER LEAVE THE PERIMETER</text>
+  </g>
+</svg>

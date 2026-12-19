@@ -1,14 +1,41 @@
 {
   "name": "fajar-dwi-putra-portfolio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
+  "description": "Personal portfolio and engineering journal for Fajar Dwi Putra (FAJAR_ / Deon2817).",
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1"
+    "build": "vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "assets": "node scripts/generate-brand-assets.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:smoke": "node scripts/smoke-build.mjs",
+    "verify": "npm run lint && npm run test && npm run build && npm run test:smoke"
   },
   "devDependencies": {
-    "vite": "^7.2.7"
+    "@eslint/js": "^10.0.1",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.3.0",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^3.4.19",
+    "vite": "^7.2.7",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "lucide": "^1.94.0"
   }
 }
