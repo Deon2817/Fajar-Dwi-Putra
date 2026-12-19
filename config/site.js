@@ -2,7 +2,7 @@
   name: 'Fajar Dwi Putra',
   brand: 'FAJAR_',
   handle: '@DEON2817',
-  email: 'fajar@521talenta.com',
+  email: 'idtfc99@gmail.com',
   github: 'https://github.com/Deon2817',
   linkedin: 'https://www.linkedin.com',
   location: 'Jakarta, Indonesia',
