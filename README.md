@@ -97,12 +97,16 @@ vite.config.js          Konfigurasi Vite + plugin SEO (robots.txt, sitemap.xml, 
 
 ## Deploy ke GitHub Pages
 
+Situs live di **<https://deon2817.github.io/Fajar-Dwi-Putra/>** (GitHub Pages, source **GitHub Actions** / `build_type: workflow`). Deploy terakhir yang terverifikasi: commit `57b16d0` — [run CI & Deploy #50468586790](https://github.com/Deon2817/Fajar-Dwi-Putra/actions/runs/50468586790) sukses (verify → deploy).
+
 Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) berjalan pada `push` ke `main`, pull request, dan manual dispatch:
 
-1. `verify`: `npm ci` → `npm run lint` → `npm run test` → `npm run build` (dengan `VITE_BASE=/Fajar-Dwi-Putra/` dan `VITE_SITE_URL=https://deon2817.github.io/Fajar-Dwi-Putra/`) → `npm run test:smoke`.
-2. `deploy` (hanya push ke `main`): mengunggah `dist/` sebagai Pages artifact lalu deploy via `actions/deploy-pages`.
+1. `verify`: `actions/checkout@v5` → `actions/setup-node@v5` (Node 22, cache npm) → `actions/configure-pages@v5` → `npm ci` → `npm run lint` → `npm run test` → `npm run build` (dengan `VITE_BASE=/Fajar-Dwi-Putra/` dan `VITE_SITE_URL=https://deon2817.github.io/Fajar-Dwi-Putra/`) → `npm run test:smoke` → `actions/upload-pages-artifact@v4`.
+2. `deploy` (hanya push ke `main`): deploy `dist/` via `actions/deploy-pages@v4` ke environment `github-pages`.
 
-Sekali saja di repository GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Pastikan juga environment `github-pages` mengizinkan deploy dari branch `main`.
+> **Catatan SHA-256:** repository ini memakai object format git SHA-256 (`extensions.objectformat=sha256`). Step checkout karena itu menyetel `GIT_DEFAULT_HASH: sha256`; tanpa env tersebut `git init` runner memakai SHA-1 dan `actions/checkout` gagal dengan `couldn't find remote ref <sha>`. Jangan hapus env ini.
+
+Untuk repository baru, sekali saja di **Settings → Pages → Build and deployment → Source: GitHub Actions** (sudah aktif untuk repo ini; API: `POST /repos/Deon2817/Fajar-Dwi-Putra/pages` dengan `{"build_type":"workflow"}`). Pastikan environment `github-pages` mengizinkan deploy dari branch `main`.
 
 Bila memakai domain kustom atau hosting lain, set `VITE_SITE_URL` (dan `VITE_BASE` bila bukan root) saat build. `postbuild.mjs` menyalin `index.html` ke `404.html` dan menulis `.nojekyll`.
 

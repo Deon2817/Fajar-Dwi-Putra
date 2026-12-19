@@ -18,8 +18,8 @@ Dokumen pendamping [`PRD.md`](./PRD.md). Berisi inventaris fitur yang **sudah ad
 | Bagian | Item | Selesai | Sisa |
 | --- | --- | --- | --- |
 | A. Fitur yang sudah ada | 62 | 62 | 0 |
-| B. Backlog fitur yang belum ada (P0–P3) | 41 | 5 penuh + 3 sebagian (P0) | 33 P1–P3 + 3 P0 menunggu keputusan/endpoint/push |
-| C. Gate rilis (Definition of Done) | 16 | 5 | 11 |
+| B. Backlog fitur yang belum ada (P0–P3) | 41 | 5 penuh + 3 sebagian (P0) | 33 P1–P3 + 3 P0 menunggu keputusan/endpoint |
+| C. Gate rilis (Definition of Done) | 16 | 6 | 10 |
 
 **Sebaran backlog B:**
 
@@ -165,11 +165,11 @@ Setiap item berisi konteks, rekomendasi, dan definisi selesai. Pilih sesuai prio
   - **Sudah dikerjakan:** LinkedIn placeholder dihapus dari config dan tautannya disembunyikan sampai `VITE_LINKEDIN_URL` diisi; urutan render = urutan menu (FAQ `06`, Process `05` setelah About `04`); `routes/web.js` 01–08; label `Self-assessed` + catatan "not audited certifications" pada skill bar; label "Verified" dihapus; response time & ketersediaan diambil dari `config/site.js` (bukan hard-coded); stack tag About dipindah ke `app/Data/portfolio.js`.
   - **Belum:** konfirmasi pemilik atas klaim "Available for work", "Typically within 24 hours", "99.9% uptime", dan angka skill (Q8); keputusan bahasa (Q3).
 
-- [ ] **P0-07 · Build, CI/CD & deploy yang dapat direproduksi** — `Effort: S–M` · `Dampak: Tinggi` · **Status: 🟡 Siap — menunggu push ke remote untuk run CI/deploy pertama**
+- [x] **P0-07 · Build, CI/CD & deploy yang dapat direproduksi** — `Effort: S–M` · `Dampak: Tinggi` · **Selesai — live di GitHub Pages (19 Des 2026)**
   - **Masalah:** belum ada workflow deploy; fitur journal/admin masih berupa perubahan working tree yang belum di-commit; `.env.example` tidak pernah dipakai kode; belum ada lint/test; `engines` Node tidak ditulis; `dist/` lokal bisa basi.
   - **Rekomendasi:** commit fitur journal/admin; tambah GitHub Actions (`npm ci` → lint/test → build → deploy Pages) dengan `404.html`; tulis `engines.node`; dokumentasikan `.env.example`; tambah smoke test build.
-  - **Sudah dikerjakan:** `package.json` dengan `engines.node >=22.12.0` dan script `build` (+postbuild `404.html`/`.nojekyll`), `lint`, `test`, `test:smoke`, `verify`, `assets`, `format`; `eslint.config.js`, `.prettierrc.json`; unit test Vitest (`tests/store.test.js`, `tests/utils.test.js`, 24 test); `scripts/smoke-build.mjs`; workflow `.github/workflows/ci.yml` (verify → upload artifact → deploy-pages, env `VITE_BASE=/Fajar-Dwi-Putra/`, `VITE_SITE_URL=https://deon2817.github.io/Fajar-Dwi-Putra/`); README berisi konfigurasi env, deploy, dan prosedur rollback; seluruh perubahan di-commit lokal.
-  - **Belum:** push ke `main` & run workflow di GitHub (deploy HTTPS publik pertama) — belum dilakukan karena menunggu persetujuan owner; aktivasi Settings → Pages → GitHub Actions.
+  - **Hasil:** `package.json` dengan `engines.node >=22.12.0` dan script `build` (+postbuild `404.html`/`.nojekyll`), `lint`, `test`, `test:smoke`, `verify`, `assets`, `format`; `eslint.config.js`, `.prettierrc.json`; unit test Vitest (`tests/store.test.js`, `tests/utils.test.js`, 24 test); `scripts/smoke-build.mjs`; workflow `.github/workflows/ci.yml` (checkout SHA-256 aware → setup-node → configure-pages → `npm ci` → lint → test → build dengan `VITE_BASE=/Fajar-Dwi-Putra/` & `VITE_SITE_URL=https://deon2817.github.io/Fajar-Dwi-Putra/` → smoke → upload artifact → deploy-pages); Pages diaktifkan dengan `build_type: workflow`; README berisi konfigurasi env, deploy, catatan SHA-256, dan prosedur rollback; seluruh perubahan di-commit & di-push ke `main`.
+  - **Verifikasi deploy:** commit `57b16d0` → [run 50468586790](https://github.com/Deon2817/Fajar-Dwi-Putra/actions/runs/50468586790) sukses (verify + deploy). Live di <https://deon2817.github.io/Fajar-Dwi-Putra/>: HTTP 200, title & aset hash terbaru termuat, `robots.txt`/`sitemap.xml`/`site.webmanifest`/`og-image.png`/SVG artikel 200, fallback 404 memakai `404.html` + app termuat, 0 error konsol. Catatan: repo memakai object format git SHA-256 sehingga checkout menyetel `GIT_DEFAULT_HASH: sha256` (checkout SHA-1 gagal `couldn't find remote ref`).
 
 - [x] **P0-08 · Privasi & halaman legal dasar** — `Effort: S` · `Dampak: Sedang` · **Selesai**
   - **Masalah:** situs mengumpulkan nama, email, minat layanan, dan komentar tanpa kebijakan privasi; belum ada mekanisme consent untuk analytics; UU PDP relevan begitu data disimpan di server.
@@ -353,7 +353,7 @@ Tiga paket yang bisa dipilih. Semua paket tetap menyelesaikan P0 kecuali disebut
 
 | Sprint | Fokus | Item | Output yang terlihat |
 | --- | --- | --- | --- |
-| **Sprint 0** (Minggu 1) | Aman & rapi untuk publik | P0-03, P0-04, P0-05, P0-06, P0-07, P0-08, P1-13 (dasar) | ✅ **Selesai 19 Des 2026:** tanpa CDN, Lighthouse A11y/BP/SEO 100, CI/CD & rollback siap, tautan placeholder hilang, halaman legal tersedia, jalur klaim owner ditutup. Sisa: deploy pertama (push), konfirmasi klaim Q8 |
+| **Sprint 0** (Minggu 1) | Aman & rapi untuk publik | P0-03, P0-04, P0-05, P0-06, P0-07, P0-08, P1-13 (dasar) | ✅ **Selesai 19 Des 2026:** tanpa CDN, Lighthouse A11y/BP/SEO 100, CI/CD & rollback siap, live di <https://deon2817.github.io/Fajar-Dwi-Putra/>, tautan placeholder hilang, halaman legal tersedia, jalur klaim owner ditutup. Sisa: konfirmasi klaim Q8 |
 | **Sprint 1** (Minggu 2–3) | Inti bisnis: inquiry & auth aman | P0-01 (Opsi A/B), P0-02, P1-03, P1-10 (dasar) | Form masuk email, data bisa di-backup, auth nyata menggantikan demo lokal. **Butuh keputusan Q1 & Q4** |
 | **Sprint 2** (Minggu 4–6) | Kualitas konten | P1-01, P1-02, P1-04, P1-05, P1-06, P1-12 | Artikel bisa diedit & dicari, studi kasus punya URL |
 | **Sprint 3** (Minggu 7–8) | Bukti sosial & komunitas | P1-07, P1-08, P1-09, P1-11 | CV, testimoni, akun & moderasi lengkap |
@@ -365,7 +365,7 @@ Tiga paket yang bisa dipilih. Semua paket tetap menyelesaikan P0 kecuali disebut
 
 Centang semuanya sebelum situs diumumkan ke publik:
 
-- [ ] **C1** Semua item P0 selesai, atau ditunda dengan keputusan tertulis di PRD. — *Status: 5/8 penuh; P0-01, P0-02, P0-06 sebagian dengan keputusan sementara tercatat di PRD §16.1; P0-07 menunggu push/deploy pertama.*
+- [ ] **C1** Semua item P0 selesai, atau ditunda dengan keputusan tertulis di PRD. — *Status: 5/8 penuh (P0-03/04/05/07/08); P0-01, P0-02, P0-06 sebagian dengan keputusan sementara tercatat di PRD §16.1.*
 - [x] **C2** Build produksi tidak memuat CDN runtime; konsol bersih dari warning Tailwind. — *Diverifikasi `npm run test:smoke` + browser.*
 - [ ] **C3** Lighthouse semua halaman: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95 (mobile & desktop). — *A11y/BP/SEO = 100 di semua rute; Performance belum diukur.*
 
@@ -381,6 +381,6 @@ Centang semuanya sebelum situs diumumkan ke publik:
 - [x] **C11** Halaman 404, privacy policy, dan terms tersedia & tertaut. — *`#/privacy`, `#/terms`, dan 404 (termasuk `dist/404.html`) tersedia.*
 - [ ] **C12** Tampilan dicek di lebar 360, 390, 768, 1024, dan 1440 px. — *Baru dicek di viewport otomasi (±1000 px); breakpoint Tailwind responsif.*
 - [ ] **C13** Diuji di Chrome, Firefox, Edge, dan Safari versi terbaru. — *Baru Chromium.*
-- [ ] **C14** Push ke `main` → build & deploy otomatis; prosedur rollback terdokumentasi. — *Workflow + rollback README siap; push & deploy pertama belum dijalankan.*
+- [x] **C14** Push ke `main` → build & deploy otomatis; prosedur rollback terdokumentasi. — *Push `57b16d0` → [run 50468586790](https://github.com/Deon2817/Fajar-Dwi-Putra/actions/runs/50468586790) sukses (verify + deploy); live di <https://deon2817.github.io/Fajar-Dwi-Putra/>; rollback di README.*
 - [ ] **C15** Analytics/error monitoring aktif (jika dipakai) dan berjalan setelah consent. — *Belum ada analytics (Q6).*
 - [x] **C16** README, PRD, dan checklist sinkron dengan kondisi terbaru. — *Diperbarui 19 Des 2026.*

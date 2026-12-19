@@ -8,8 +8,8 @@
 | Versi | 1.1 — Sprint 0 selesai (sebagian P0 tersisa keputusan owner) |
 | Tanggal | 19 Desember 2026 |
 | Pemilik Produk | Fajar Dwi Putra (Owner / Admin) |
-| Status Produk | v1.1 — Situs statis dengan build lokal tanpa CDN, SEO, a11y, CI/CD, halaman legal, dan penutupan eskalasi klaim owner. Backend auth & endpoint inquiry belum aktif (menunggu §16) |
-| Basis Analisis | Kode sumber terbaru + verifikasi browser `http://127.0.0.1:5173` + Lighthouse (A11y/Best Practices/SEO = 100 di semua rute) + `npm run verify` |
+| Status Produk | v1.1 — Situs statis live di <https://deon2817.github.io/Fajar-Dwi-Putra/> (GitHub Pages via Actions): build tanpa CDN, SEO, a11y, CI/CD, halaman legal, dan penutupan eskalasi klaim owner. Backend auth & endpoint inquiry belum aktif (menunggu §16) |
+| Basis Analisis | Kode sumber terbaru + verifikasi browser `http://127.0.0.1:5173` & live Pages + Lighthouse (A11y/Best Practices/SEO = 100 di semua rute) + `npm run verify` + run CI/deploy 50468586790 |
 | Dokumen Terkait | [`FEATURE-CHECKLIST.md`](./FEATURE-CHECKLIST.md) |
 
 ---
@@ -27,7 +27,7 @@ Kesimpulan utama dari analisis:
 
 - **Kekuatan:** identitas visual kuat dan konsisten (obsidian + aksentrik oranye + volt), arsitektur konten sudah dipisahkan ke `app/Data` & `config`, alur Journal → komentar → signup → auto-post sudah dirancang rapi, dan seluruh fitur berjalan tanpa error konsol.
 - **Celah terbesar (kondisi awal):** lapisan akun/admin saat ini **hanya simulasi di browser (localStorage)** dan belum layak disebut aman untuk publik; form kontak belum benar-benar mengirim data; situs masih bergantung pada CDN runtime; metadata SEO, aksesibilitas dialog, dan pipeline deploy belum lengkap.
-- **Status Sprint 0 (v1.1):** P0-03, P0-04, P0-05, P0-06 (kecuali verifikasi klaim & URL LinkedIn), P0-07, dan P0-08 sudah dikerjakan. P0-01 ditutup sementara dengan menolak signup email owner, memisahkan role `owner`/`reader`, dan menyediakan mode demo lokal eksplisit — otorisasi server belum ada sampai arah backend dipilih. P0-02 sudah memvalidasi seluruh field, mengirim JSON ke `VITE_INQUIRY_ENDPOINT` bila dikonfigurasi, dan fallback `mailto:` lengkap; email end-to-end menunggu endpoint nyata.
+- **Status Sprint 0 (v1.1):** P0-03, P0-04, P0-05, P0-06 (kecuali verifikasi klaim & URL LinkedIn), P0-07, dan P0-08 sudah dikerjakan; CI & deploy GitHub Pages sukses dan situs live di <https://deon2817.github.io/Fajar-Dwi-Putra/>. P0-01 ditutup sementara dengan menolak signup email owner, memisahkan role `owner`/`reader`, dan menyediakan mode demo lokal eksplisit — otorisasi server belum ada sampai arah backend dipilih. P0-02 sudah memvalidasi seluruh field, mengirim JSON ke `VITE_INQUIRY_ENDPOINT` bila dikonfigurasi, dan fallback `mailto:` lengkap; email end-to-end menunggu endpoint nyata.
 - **Rekomendasi:** selesaikan keputusan terbuka di §16 (Q1, Q2, Q4, Q8) lalu lanjut ke P1 sesuai urutan checklist.
 
 ---
@@ -283,7 +283,7 @@ Prioritas memakai MoSCoW: **Must** (wajib), **Should** (sebaiknya), **Could** (b
 | NFR-COMPAT-01 | Kompatibilitas | 2 versi terakhir Chrome/Edge/Firefox/Safari; lebar 360 px–1440 px+ | Layout responsif Tailwind; diuji di Chromium (Playwright/desktop) pada 1000 px dan viewport lain belum diuji lintas browser |
 | NFR-OBS-01 | Observabilitas | Analytics tanpa cookie (mis. Plausible/Umami) + error tracking | Belum ada (P2-01, menunggu keputusan consent Q6) |
 | NFR-I18N-01 | Lokalisasi | Konten EN (default) + ID, atau keputusan resmi English-only | Sementara English-only; keputusan resmi Q3 belum diambil |
-| NFR-COST-01 | Biaya | Hosting statis gratis/biaya rendah (GitHub Pages / Cloudflare Pages / Netlify) | GitHub Pages siap: workflow CI/CD + deploy, `404.html`, `.nojekyll`; domain final menunggu Q2 |
+| NFR-COST-01 | Biaya | Hosting statis gratis/biaya rendah (GitHub Pages / Cloudflare Pages / Netlify) | Live di GitHub Pages: <https://deon2817.github.io/Fajar-Dwi-Putra/> (workflow CI/CD + deploy, `404.html`, `.nojekyll`); domain final menunggu Q2 |
 
 ---
 
@@ -363,7 +363,7 @@ Prioritas memakai MoSCoW: **Must** (wajib), **Should** (sebaiknya), **Could** (b
 | Font | `@fontsource-variable/{inter,jetbrains-mono,space-grotesk}` (self-hosted woff2, `font-display: swap`) | Di-import di `resources/js/app.js` |
 | Routing | Hash router kustom (`resources/js/router.js`) + `resources/js/lib/seo.js` untuk metadata per rute | Kompatibel hosting statis |
 | Penyimpanan | localStorage + sessionStorage | Lihat §10 |
-| Hosting | GitHub Pages (workflow CI + deploy di `.github/workflows/ci.yml`), atau hosting statis lain | `postbuild.mjs` menghasilkan `404.html` + `.nojekyll`; `VITE_BASE` untuk subpath |
+| Hosting | GitHub Pages project site aktif (`build_type: workflow`) di <https://deon2817.github.io/Fajar-Dwi-Putra/>, dideploy oleh `.github/workflows/ci.yml`; repo memakai git SHA-256 sehingga checkout CI menyetel `GIT_DEFAULT_HASH: sha256` | `postbuild.mjs` menghasilkan `404.html` + `.nojekyll`; `VITE_BASE=/Fajar-Dwi-Putra/` untuk subpath; domain kustom masih terbuka (Q2) |
 | Backend | Tidak ada (belum dipilih — Q1) | `app/Http`, `database` masih placeholder; auth/admin = demo lokal eksplisit |
 | QA | ESLint 10, Prettier 3, Vitest 5 + jsdom, smoke test build (`scripts/smoke-build.mjs`) | `npm run verify` hijau; job `verify` di CI |
 
@@ -399,7 +399,7 @@ Prioritas memakai MoSCoW: **Must** (wajib), **Should** (sebaiknya), **Could** (b
 | Auth/owner berbasis localStorage | Risiko keamanan bila dianggap nyata | 🟡 Eskalasi klaim owner ditutup & demo diberi label eksplisit; otorisasi server tetap menunggu backend (P0-01, Q1) |
 | `.env.example` tidak dipakai kode | Konfigurasi membingungkan | ✅ `VITE_*` kini dipakai (`site.js`, `vite.config.js`) & terdokumentasi di README |
 | Placeholder `app/Http`, `database` tanpa isi | Kesan struktur palsu | 🟡 Dipertahankan sebagai placeholder migrasi; `tests/` kini berisi unit test (P0-07/P1-13) |
-| `dist/` lokal & tidak ada workflow deploy | Rilis manual | ✅ Workflow CI/deploy + smoke test + prosedur rollback di README (P0-07) |
+| `dist/` lokal & tidak ada workflow deploy | Rilis manual | ✅ Workflow CI/deploy + smoke test + prosedur rollback di README; live di <https://deon2817.github.io/Fajar-Dwi-Putra/> (P0-07, run 50468586790) |
 | Metadata sama untuk semua rute | Berbagi artikel tidak optimal | ✅ Metadata unik per rute via `lib/seo.js` (P0-04); URL hash tetap belum terindeks terpisah |
 | Penomoran section tidak konsisten & FAQ di luar menu | Kebingungan navigasi | ✅ Urutan diselaraskan, FAQ masuk menu 06 (P0-06) |
 | Klaim situs (uptime, response time, ketersediaan, skill %) | Kepercayaan | 🟡 Skill diberi label "self-assessed"; klaim lain perlu konfirmasi pemilik (Q8) |
@@ -449,7 +449,7 @@ Semua target bertanda *(usulan)* menunggu validasi pemilik setelah analytics ter
 
 | Fase | Durasi | Fokus | Exit Criteria |
 | --- | --- | --- | --- |
-| **Fase 0 — Stabilisasi & Quick Wins** | Minggu 1 | P0-03, P0-04, P0-05, P0-06 (kecuali Q8), P0-07, P0-08; tutup sementara jalur klaim owner | ✅ **Selesai (19 Des 2026):** tidak ada CDN runtime; Lighthouse A11y/SEO/Best Practices 100; CI/CD siap; jalur klaim owner ditutup |
+| **Fase 0 — Stabilisasi & Quick Wins** | Minggu 1 | P0-03, P0-04, P0-05, P0-06 (kecuali Q8), P0-07, P0-08; tutup sementara jalur klaim owner | ✅ **Selesai (19 Des 2026):** tidak ada CDN runtime; Lighthouse A11y/SEO/Best Practices 100; CI/CD & deploy GitHub Pages live di <https://deon2817.github.io/Fajar-Dwi-Putra/>; jalur klaim owner ditutup |
 | **Fase 1 — Production-Ready** | Minggu 2–3 | P0-01 (pilih arah: Static++ / Backend ringan), P0-02 (form nyata), P0-08 (privasi), P1-13 (QA dasar), P1-03 (export/import) | Auth/owner aman; inquiry masuk email; halaman legal tersedia; smoke test di CI |
 | **Fase 2 — Konten & Komunitas** | Minggu 4–8 | P1-01, P1-02, P1-04 s.d. P1-12 | Owner bisa edit/draft; pencarian jalan; moderasi & akun lengkap; keputusan bahasa |
 | **Fase 3 — Pertumbuhan & Eksperimen** | Berkelanjutan | P2 & P3 sesuai minat | Minimal 2 artikel/bulan; analytics aktif; eksperimen dipilih berdasarkan data |
@@ -465,6 +465,7 @@ Rincian item, estimasi effort, dan kriteria "selesai jika" ada di [`FEATURE-CHEC
 | Topik | Keputusan sementara | Alasan |
 | --- | --- | --- |
 | Arah backend/keamanan (Q1) | Sprint 0 dikerjakan tanpa backend; P0-01 ditutup sebatas menutup eskalasi klaim owner lewat signup, memisahkan role, dan menjadikan admin sebagai **mode demo lokal eksplisit** | Owner belum memilih Opsi A/B/C; menjaga situs tetap statis dan aman dari klaim owner tak sengaja |
+| Deploy sementara (Q2) | GitHub Pages project site dengan source GitHub Actions (`build_type: workflow`), live di <https://deon2817.github.io/Fajar-Dwi-Putra/>; domain kustom belum diputuskan | Situs statis bisa langsung publik tanpa biaya; URL/domain final tetap menunggu Q2 |
 | Sosial | URL LinkedIn dikosongkan di `config/site.js`; tautan disembunyikan sampai URL asli tersedia | Tidak boleh ada tautan placeholder/`linkedin.com` generik |
 | Bahasa (Q3) | English-only dipertahankan sementara | Keputusan resmi belum diambil |
 | Canonical & URL | Canonical selalu URL root situs; `og:url` menyertakan hash rute; `twitter:site` tidak dirender tanpa akun | Rute hash bukan halaman terpisah yang bisa di-canonical-kan; tidak mengarang akun |
@@ -506,7 +507,7 @@ Rincian item, estimasi effort, dan kriteria "selesai jika" ada di [`FEATURE-CHEC
 - `npm run lint`, `npm run test` (24 test Vitest), `npm run build` (default & `VITE_BASE=/Fajar-Dwi-Putra/`), `npm run test:smoke` — semua hijau.
 - Penelusuran browser di `http://127.0.0.1:5173`: beranda, `#/articles`, `#/articles/:id`, `#/privacy`, `#/terms`, `#/login`, `#/signup`, `#/write`, `#/admin`, rute 404; signup ditolak untuk email owner; signup reader + komentar; mode owner demo; ubah password; publikasi & hapus artikel; hapus komentar; form kontak valid/invalid/honeypot; focus trap & ESC pada menu/modal; skip link; 0 error konsol.
 - Lighthouse (Accessibility, Best Practices, SEO) = **100** untuk beranda, articles, detail artikel, privacy, terms, login, signup, admin, write, dan 404.
-- Status git: branch `main`, remote `https://github.com/Deon2817/Fajar-Dwi-Putra.git`; seluruh perubahan Sprint 0 di-commit lokal (belum di-push; push ke `main` memicu CI + deploy Pages).
+- Status git & deploy: branch `main`, remote `https://github.com/Deon2817/Fajar-Dwi-Putra.git` (object format SHA-256); seluruh perubahan Sprint 0 & konfigurasi CI sudah di-commit dan di-push. Push ke `main` memicu workflow CI & Deploy; run [50468586790](https://github.com/Deon2817/Fajar-Dwi-Putra/actions/runs/50468586790) sukses dan situs live di <https://deon2817.github.io/Fajar-Dwi-Putra/>. Verifikasi live: HTTP 200, title & bundle terbaru (`index-CHSj1Zly.js`, 0 CDN), `robots.txt`/`sitemap.xml`/`site.webmanifest`/`og-image.png`/SVG artikel 200, fallback 404 memuat app, 0 error konsol. Checkout CI menyetel `GIT_DEFAULT_HASH: sha256` karena runner git default SHA-1 tidak dapat mem-fetch commit repo SHA-256.
 
 ### 17.3 Glosarium
 
