@@ -1,3 +1,9 @@
+import { t } from './i18n.js';
+
+function dateLocale(locale) {
+  return locale === 'id' ? 'id-ID' : 'en-GB';
+}
+
 export function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;',
@@ -41,11 +47,11 @@ export function isValidEmail(value) {
 export function readImageFile(file, maxWidth = 1280) {
   return new Promise((resolve, reject) => {
     if (!file || !file.type || !file.type.startsWith('image/')) {
-      reject(new Error('Please choose a valid image file.'));
+      reject(new Error(t('errors.utils.imageFileInvalid')));
       return;
     }
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Unable to read the image file.'));
+    reader.onerror = () => reject(new Error(t('errors.utils.imageFileRead')));
     reader.onload = () => {
       const dataUrl = String(reader.result || '');
       if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
@@ -73,16 +79,16 @@ export function readImageFile(file, maxWidth = 1280) {
   });
 }
 
-export function formatDate(iso) {
+export function formatDate(iso, locale = 'en') {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(date);
+  return new Intl.DateTimeFormat(dateLocale(locale), { day: '2-digit', month: 'short', year: 'numeric' }).format(date);
 }
 
-export function formatDateTime(iso) {
+export function formatDateTime(iso, locale = 'en') {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat('en-GB', {
+  return new Intl.DateTimeFormat(dateLocale(locale), {
     day: '2-digit',
     month: 'short',
     year: 'numeric',

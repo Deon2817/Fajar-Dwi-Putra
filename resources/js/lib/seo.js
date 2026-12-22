@@ -1,4 +1,5 @@
 import { siteConfig } from '../../../config/site.js';
+import { applyDocumentLocale, getLocale } from './i18n.js';
 
 function normalizeBase(url) {
   return url.endsWith('/') ? url : `${url}/`;
@@ -78,9 +79,11 @@ export function applyRouteMeta({
   const pageUrl = shareUrl(hashPath);
   const imageUrl = /^https?:\/\//i.test(image) ? image : siteUrl(image);
 
+  applyDocumentLocale();
   document.title = title;
   upsertMeta('name', 'description', description);
   upsertMeta('name', 'robots', noindex ? 'noindex,follow' : 'index,follow');
+  upsertMeta('property', 'og:locale', getLocale() === 'id' ? 'id_ID' : 'en_US');
   upsertMeta('property', 'og:title', title);
   upsertMeta('property', 'og:description', description);
   upsertMeta('property', 'og:type', type);

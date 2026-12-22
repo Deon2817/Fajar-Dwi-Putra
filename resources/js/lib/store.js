@@ -1,15 +1,13 @@
 import { seedArticles, seedComments } from '../../../app/Data/articles.js';
 import { siteConfig } from '../../../config/site.js';
 import { assetUrl, publicAsset, sanitizeImageUrl } from './utils.js';
+import { t } from './i18n.js';
 
 const OWNER_NAME = siteConfig.name.trim().toLowerCase();
 const OWNER_EMAIL = siteConfig.email.trim().toLowerCase();
 const OWNER_ROLE = 'owner';
 const READER_ROLE = 'reader';
 const LOCAL_OWNER_ID = 'usr_owner_local';
-
-const OWNER_EMAIL_ERROR =
-  'This email address is reserved for the site owner and cannot be registered through public signup.';
 
 /**
  * Otorisasi owner hanya untuk akun dengan role `owner` + email owner.
@@ -178,15 +176,15 @@ export async function signupUser({ name, email, serviceInterest, password }) {
   const cleanEmail = String(email || '').trim().toLowerCase();
   const cleanService = String(serviceInterest || '').trim();
 
-  if (cleanName.length < 2) throw new Error('Name must be at least 2 characters.');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) throw new Error('Please enter a valid email address.');
-  if (!cleanService) throw new Error('Please select a service interest.');
-  if (String(password || '').length < 6) throw new Error('Password must be at least 6 characters.');
-  if (cleanEmail === OWNER_EMAIL) throw new Error(OWNER_EMAIL_ERROR);
+  if (cleanName.length < 2) throw new Error(t('errors.store.nameMin'));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) throw new Error(t('errors.store.invalidEmail'));
+  if (!cleanService) throw new Error(t('errors.store.serviceRequired'));
+  if (String(password || '').length < 6) throw new Error(t('errors.store.passwordMin'));
+  if (cleanEmail === OWNER_EMAIL) throw new Error(t('errors.store.ownerEmailReserved'));
 
   const users = getUsers();
   if (users.some((user) => user.email === cleanEmail)) {
-    throw new Error('An account with this email already exists. Please sign in instead.');
+    throw new Error(t('errors.store.emailExists'));
   }
 
   const user = {
@@ -208,12 +206,12 @@ export async function loginUser(email, password) {
   const cleanEmail = String(email || '').trim().toLowerCase();
   const users = getUsers();
   const user = users.find((item) => item.email === cleanEmail);
-  if (!user) throw new Error('Invalid email or password.');
+  if (!user) throw new Error(t('errors.store.invalidCredentials'));
   if (!user.passwordHash) {
-    throw new Error('This local demo owner account has no password yet. Use “Enter owner console (demo)” or set a password from Admin.');
+    throw new Error(t('errors.store.ownerNoPassword'));
   }
   const passwordHash = await hashPassword(password);
-  if (user.passwordHash !== passwordHash) throw new Error('Invalid email or password.');
+  if (user.passwordHash !== passwordHash) throw new Error(t('errors.store.invalidCredentials'));
   writeSession(user.id);
   return sanitizeUser(user);
 }
@@ -256,17 +254,17 @@ export async function enableLocalOwnerDemo() {
 
 export async function changePassword({ currentPassword, newPassword }) {
   const current = getCurrentUser();
-  if (!current) throw new Error('You must be signed in.');
-  if (!isOwner(current)) throw new Error('Only the admin account can change the password.');
-  if (String(newPassword || '').length < 6) throw new Error('New password must be at least 6 characters.');
+  if (!current) throw new Error(t('errors.store.mustBeSignedIn'));
+  if (!isOwner(current)) throw new Error(t('errors.store.onlyAdminPassword'));
+  if (String(newPassword || '').length < 6) throw new Error(t('errors.store.newPasswordMin'));
 
   const users = getUsers();
   const index = users.findIndex((user) => user.id === current.id);
-  if (index === -1) throw new Error('Account not found.');
+  if (index === -1) throw new Error(t('errors.store.accountNotFound'));
   const storedHash = String(users[index].passwordHash || '');
   const currentHash = await hashPassword(String(currentPassword || ''));
-  if (storedHash && storedHash !== currentHash) throw new Error('Current password is incorrect.');
-  if (storedHash && currentPassword === newPassword) throw new Error('New password must be different from the current password.');
+  if (storedHash && storedHash !== currentHash) throw new Error(t('errors.store.currentPasswordIncorrect'));
+  if (storedHash && currentPassword === newPassword) throw new Error(t('errors.store.newPasswordSame'));
 
   users[index].passwordHash = await hashPassword(newPassword);
   users[index].localDemo = false;
@@ -331,11 +329,11 @@ export function addArticle({ title, excerpt, content, tags, author, coverImage =
   const resolvedCover =
     cleanCoverImage || inferArticleCover({ title: cleanTitle, excerpt: cleanExcerpt, content: cleanContent, tags: cleanTags });
 
-  if (cleanTitle.length < 4) throw new Error('Title must be at least 4 characters.');
-  if (cleanExcerpt.length < 10) throw new Error('Excerpt must be at least 10 characters.');
-  if (cleanContent.length < 20) throw new Error('Article content must be at least 20 characters.');
-  if (!author) throw new Error('You must be signed in to publish an article.');
-  if (!isOwner(author)) throw new Error('Only Fajar Dwi Putra can publish articles.');
+  if (cleanTitle.length < 4) throw new Error(t('errors.store.titleMin'));
+  if (cleanExcerpt.length < 10) throw new Error(t('errors.store.excerptMin'));
+  if (cleanContent.length < 20) throw new Error(t('errors.store.contentMin'));
+  if (!author) throw new Error(t('errors.store.signInToPublish'));
+  if (!isOwner(author)) throw new Error(t('errors.store.onlyOwnerPublish', { name: siteConfig.name }));
 
   const article = {
     id: `art_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
@@ -351,16 +349,16 @@ export function addArticle({ title, excerpt, content, tags, author, coverImage =
   const articles = getArticlesRaw();
   articles.push(article);
   if (!writeJson(KEYS.articles, articles)) {
-    throw new Error('Browser storage is full or unavailable. Try a smaller cover image or clear site data.');
+    throw new Error(t('errors.store.storageFullArticle'));
   }
   return article;
 }
 
 export function deleteArticle(articleId, user) {
-  if (!isOwner(user)) throw new Error('Only the site owner can delete articles.');
+  if (!isOwner(user)) throw new Error(t('errors.store.onlyOwnerDeleteArticles'));
   const articles = getArticlesRaw();
   const nextArticles = articles.filter((article) => article.id !== articleId);
-  if (nextArticles.length === articles.length) throw new Error('Article not found.');
+  if (nextArticles.length === articles.length) throw new Error(t('errors.store.articleNotFound'));
   writeJson(KEYS.articles, nextArticles);
   const nextComments = getCommentsRaw().filter((comment) => comment.articleId !== articleId);
   writeJson(KEYS.comments, nextComments);
@@ -388,10 +386,10 @@ export function getComments(articleId) {
 
 export function addComment({ articleId, body, user }) {
   const cleanBody = String(body || '').trim();
-  if (!cleanBody) throw new Error('Comment cannot be empty.');
-  if (cleanBody.length > 2000) throw new Error('Comment must be 2000 characters or fewer.');
-  if (!user) throw new Error('You must be signed in to comment.');
-  if (!getArticle(articleId)) throw new Error('Article not found.');
+  if (!cleanBody) throw new Error(t('errors.store.commentEmpty'));
+  if (cleanBody.length > 2000) throw new Error(t('errors.store.commentTooLong'));
+  if (!user) throw new Error(t('errors.store.signInToComment'));
+  if (!getArticle(articleId)) throw new Error(t('errors.store.articleNotFound'));
 
   const comment = {
     id: `cmt_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
@@ -405,16 +403,16 @@ export function addComment({ articleId, body, user }) {
   const comments = getCommentsRaw();
   comments.push(comment);
   if (!writeJson(KEYS.comments, comments)) {
-    throw new Error('Browser storage is full or unavailable. Unable to save the comment.');
+    throw new Error(t('errors.store.storageFullComment'));
   }
   return comment;
 }
 
 export function deleteComment(commentId, user) {
-  if (!isOwner(user)) throw new Error('Only the site owner can delete comments.');
+  if (!isOwner(user)) throw new Error(t('errors.store.onlyOwnerDeleteComments'));
   const comments = getCommentsRaw();
   const nextComments = comments.filter((comment) => comment.id !== commentId);
-  if (nextComments.length === comments.length) throw new Error('Comment not found.');
+  if (nextComments.length === comments.length) throw new Error(t('errors.store.commentNotFound'));
   writeJson(KEYS.comments, nextComments);
   return true;
 }

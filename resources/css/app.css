@@ -49,12 +49,14 @@ summary:focus-visible,
 }
 
 .work-card:hover,
+.article-summary-card:hover,
 .service-row:hover,
 .process-card:hover {
   transform: translateY(-2px);
 }
 
 .work-card,
+.article-summary-card,
 .service-row,
 .process-card {
   transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
@@ -91,6 +93,49 @@ summary:focus-visible,
   width: 0;
 }
 
+/* Latar hero sisi kanan: diagram bergantian dengan cross-fade halus dan opacity rendah agar menyatu dengan grid. */
+.hero-backdrop {
+  -webkit-mask-image: radial-gradient(ellipse 95% 92% at 62% 26%, #000 38%, transparent 96%);
+  mask-image: radial-gradient(ellipse 95% 92% at 62% 26%, #000 38%, transparent 96%);
+}
+
+.hero-backdrop-track {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  mix-blend-mode: screen;
+  filter: saturate(0.8) contrast(0.92);
+}
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: contain;
+  opacity: 0;
+  animation: hero-scene-cycle 24s linear infinite;
+  will-change: opacity;
+}
+
+@keyframes hero-scene-cycle {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  23% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -120,5 +165,14 @@ summary:focus-visible,
   .hero-caret {
     animation: none !important;
     opacity: 1;
+  }
+
+  .hero-scene {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .hero-scene:first-child {
+    opacity: 1 !important;
   }
 }

@@ -21,6 +21,7 @@ import {
   getArticleCover,
 } from './lib/store.js';
 import { escapeHtml, readImageFile, sanitizeImageUrl } from './lib/utils.js';
+import { getLocale, t } from './lib/i18n.js';
 import { refreshIcons } from './lib/icons.js';
 import { absoluteAsset, applyRouteMeta, siteUrl, shareUrl } from './lib/seo.js';
 import { renderArticlesPage, renderArticlePage, renderWritePage } from './components/articles.js';
@@ -34,10 +35,10 @@ function renderNotFound(title, message) {
   return `
     <section class="min-h-screen">
       <div class="max-w-[900px] mx-auto px-4 sm:px-8 py-20 text-center">
-        <span class="font-mono text-xs text-accent uppercase tracking-widest block mb-3">// 404 — Not found</span>
+        <span class="font-mono text-xs text-accent uppercase tracking-widest block mb-3">${escapeHtml(t('messages.notFoundEyebrow'))}</span>
         <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-offwhite uppercase">${escapeHtml(title)}</h1>
         <p class="text-muted text-sm sm:text-base mt-4">${escapeHtml(message)}</p>
-        <a href="#/articles" class="mt-8 px-6 py-3.5 bg-accent hover:bg-offwhite text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors inline-flex items-center gap-2.5">Browse articles <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+        <a href="#/articles" class="mt-8 px-6 py-3.5 bg-accent hover:bg-offwhite text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors inline-flex items-center gap-2.5">${escapeHtml(t('common.browseArticles'))} <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
       </div>
     </section>`;
 }
@@ -62,17 +63,17 @@ export function initRouter({ config, services }) {
     name,
     description,
     url: shareUrl(hashPath),
-    inLanguage: 'en',
+    inLanguage: getLocale(),
     isPartOf: { '@type': 'WebSite', name: `${config.brand} — ${config.name} Portfolio`, url: siteUrl() },
   });
 
   const applyHomeMeta = () => {
     applyRouteMeta({
-      title: config.title,
-      description: config.description,
+      title: t('meta.homeTitle'),
+      description: t('meta.homeDescription'),
       hashPath: '/',
       type: 'website',
-      jsonLd: webPageLd(`FAJAR_ — ${config.name}`, config.description, '/'),
+      jsonLd: webPageLd(t('meta.homeTitle'), t('meta.homeDescription'), '/'),
     });
   };
 
@@ -87,19 +88,18 @@ export function initRouter({ config, services }) {
   };
 
   const applyArticlesMeta = () => {
-    const description =
-      'Engineering notes and field journals by Fajar Dwi Putra on IT infrastructure, cybersecurity, automation, and web platforms.';
+    const description = t('meta.articlesDescription');
     applyRouteMeta({
-      title: `Articles & Notes | ${config.brand}`,
+      title: `${t('meta.articlesTitle')} | ${config.brand}`,
       description,
       hashPath: '/articles',
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'Blog',
-        name: 'Articles & Notes — FAJAR_',
+        name: t('meta.blogName'),
         description,
         url: shareUrl('/articles'),
-        inLanguage: 'en',
+        inLanguage: getLocale(),
         author: { '@type': 'Person', name: config.name, url: siteUrl() },
       },
     });
@@ -128,7 +128,7 @@ export function initRouter({ config, services }) {
         mainEntityOfPage: shareUrl(hashPath),
         keywords: (article.tags || []).join(', '),
         articleSection: 'Engineering Journal',
-        inLanguage: 'en',
+        inLanguage: getLocale(),
       },
     });
   };
@@ -136,7 +136,7 @@ export function initRouter({ config, services }) {
   const applyNotFoundMeta = (title) => {
     applySimpleMeta({
       title,
-      description: 'The page you are looking for could not be found on the FAJAR_ portfolio and engineering journal.',
+      description: t('meta.notFoundDescription'),
       hashPath: '/404',
       noindex: true,
     });
@@ -154,21 +154,21 @@ export function initRouter({ config, services }) {
     if (headerAuth) {
       if (user) {
         const adminLink = owner
-          ? `<a href="#/admin" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 border border-hairline hover:border-volt text-muted hover:text-volt font-mono text-xs transition-colors">Admin</a>`
+          ? `<a href="#/admin" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 border border-hairline hover:border-volt text-muted hover:text-volt font-mono text-xs transition-colors">${escapeHtml(t('header.admin'))}</a>`
           : '';
-        headerAuth.innerHTML = `${adminLink}<span class="hidden xl:inline-flex items-center gap-1.5 font-mono text-[11px] text-offwhite max-w-[140px] truncate" title="${escapeHtml(user.email)}"><span class="w-1.5 h-1.5 bg-volt inline-block shrink-0"></span>${escapeHtml(user.name)}</span><button type="button" data-auth-logout class="px-2.5 py-1 border border-hairline hover:border-accent text-muted hover:text-accent font-mono text-xs transition-colors cursor-pointer">Logout</button>`;
+        headerAuth.innerHTML = `${adminLink}<span class="hidden xl:inline-flex items-center gap-1.5 font-mono text-[11px] text-offwhite max-w-[140px] truncate" title="${escapeHtml(user.email)}"><span class="w-1.5 h-1.5 bg-volt inline-block shrink-0"></span>${escapeHtml(user.name)}</span><button type="button" data-auth-logout class="px-2.5 py-1 border border-hairline hover:border-accent text-muted hover:text-accent font-mono text-xs transition-colors cursor-pointer">${escapeHtml(t('header.logout'))}</button>`;
       } else {
-        headerAuth.innerHTML = `<a href="#/login" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 border border-hairline hover:border-offwhite text-muted hover:text-offwhite font-mono text-xs transition-colors">Login</a>`;
+        headerAuth.innerHTML = `<a href="#/login" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 border border-hairline hover:border-offwhite text-muted hover:text-offwhite font-mono text-xs transition-colors">${escapeHtml(t('header.login'))}</a>`;
       }
     }
 
     const menuAuth = document.getElementById('menu-auth');
     if (menuAuth) {
       if (user) {
-        const adminLink = owner ? `<a href="#/admin" class="overlay-nav-link hover:text-volt transition-colors">Admin panel</a>` : '';
-        menuAuth.innerHTML = `${adminLink}<span class="text-offwhite normal-case">${escapeHtml(user.name)}</span><button type="button" data-auth-logout class="hover:text-accent transition-colors cursor-pointer">Logout</button>`;
+        const adminLink = owner ? `<a href="#/admin" class="overlay-nav-link hover:text-volt transition-colors">${escapeHtml(t('header.adminPanel'))}</a>` : '';
+        menuAuth.innerHTML = `${adminLink}<span class="text-offwhite normal-case">${escapeHtml(user.name)}</span><button type="button" data-auth-logout class="hover:text-accent transition-colors cursor-pointer">${escapeHtml(t('header.logout'))}</button>`;
       } else {
-        menuAuth.innerHTML = `<a href="#/login" class="overlay-nav-link hover:text-offwhite transition-colors">Sign in</a><a href="#/signup" class="overlay-nav-link hover:text-accent transition-colors">Create account</a>`;
+        menuAuth.innerHTML = `<a href="#/login" class="overlay-nav-link hover:text-offwhite transition-colors">${escapeHtml(t('auth.linkSignIn'))}</a><a href="#/signup" class="overlay-nav-link hover:text-accent transition-colors">${escapeHtml(t('auth.linkSignUp'))}</a>`;
       }
     }
   };
@@ -180,7 +180,7 @@ export function initRouter({ config, services }) {
         try {
           await enableLocalOwnerDemo();
           updateAuthUI();
-          showToast('Owner demo active', 'Local demo mode — data stays in this browser.');
+          showToast(t('messages.ownerDemoActiveTitle'), t('messages.ownerDemoActiveBody'));
           if (window.location.hash === '#/admin') {
             renderAdminView();
             updateAuthUI();
@@ -188,7 +188,7 @@ export function initRouter({ config, services }) {
             window.location.hash = '#/admin';
           }
         } catch (error) {
-          showInlineError(document.getElementById('auth-error'), error.message || 'Unable to start the owner demo.');
+          showInlineError(document.getElementById('auth-error'), error.message || t('messages.ownerDemoError'));
           button.disabled = false;
         }
       });
@@ -196,6 +196,28 @@ export function initRouter({ config, services }) {
   };
 
   const bindArticlePage = (articleId) => {
+    const shareButton = subpage.querySelector('[data-share-article]');
+    if (shareButton) {
+      shareButton.addEventListener('click', async () => {
+        const article = getArticle(articleId);
+        if (!article) return;
+        const url = shareUrl(`/articles/${encodeURIComponent(article.id)}`);
+        if (typeof navigator.share === 'function') {
+          try {
+            await navigator.share({ title: article.title, text: article.excerpt, url });
+            return;
+          } catch (error) {
+            if (error?.name === 'AbortError') return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast(t('messages.shareCopiedTitle'), t('messages.shareCopiedBody'));
+        } catch {
+          showToast(t('messages.shareFallbackTitle'), url);
+        }
+      });
+    }
     const form = document.getElementById('comment-form');
     if (!form) return;
     form.addEventListener('submit', (event) => {
@@ -205,7 +227,7 @@ export function initRouter({ config, services }) {
       const body = textarea ? textarea.value.trim() : '';
       if (errorEl) errorEl.classList.add('hidden');
       if (!body) {
-        showInlineError(errorEl, 'Please write a comment before submitting.');
+        showInlineError(errorEl, t('articles.detail.commentErrorEmpty'));
         textarea?.focus();
         return;
       }
@@ -217,10 +239,10 @@ export function initRouter({ config, services }) {
       }
       try {
         addComment({ articleId, body, user });
-        showToast('Comment posted', 'Your comment is now live.');
+        showToast(t('messages.commentPostedTitle'), t('messages.commentPostedBody'));
         renderArticleDetail(articleId);
       } catch (error) {
-        showInlineError(errorEl, error.message || 'Unable to post comment.');
+        showInlineError(errorEl, error.message || t('articles.detail.commentErrorGeneric'));
       }
     });
   };
@@ -228,12 +250,9 @@ export function initRouter({ config, services }) {
   const renderArticleDetail = (articleId) => {
     const article = getArticle(articleId);
     if (!article) {
-      subpage.innerHTML = renderNotFound(
-        'Article not found',
-        'The article you are looking for does not exist or has been removed.',
-      );
+      subpage.innerHTML = renderNotFound(t('meta.articleNotFoundTitle'), t('meta.articleNotFoundDescription'));
       refreshIcons(subpage);
-      applyNotFoundMeta('Article not found');
+      applyNotFoundMeta(t('meta.articleNotFoundTitle'));
       return;
     }
     subpage.innerHTML = renderArticlePage(article, getComments(articleId), getCurrentUser());
@@ -255,17 +274,17 @@ export function initRouter({ config, services }) {
     const setState = (state) => {
       hint.classList.remove('hidden', 'text-green-400', 'text-accent');
       if (state === 'match') {
-        hint.textContent = '// Passwords match.';
+        hint.textContent = t('auth.hintMatch');
         hint.classList.add('text-green-400');
         confirmInput.style.borderColor = '#4ADE80';
         confirmInput.setAttribute('aria-invalid', 'false');
       } else if (state === 'mismatch') {
-        hint.textContent = '// Passwords do not match.';
+        hint.textContent = t('auth.hintMismatch');
         hint.classList.add('text-accent');
         confirmInput.style.borderColor = '#FF4D00';
         confirmInput.setAttribute('aria-invalid', 'true');
       } else if (state === 'empty') {
-        hint.textContent = '// Please confirm your password.';
+        hint.textContent = t('auth.hintEmpty');
         hint.classList.add('text-accent');
         confirmInput.style.borderColor = '#FF4D00';
         confirmInput.setAttribute('aria-invalid', 'true');
@@ -317,13 +336,13 @@ export function initRouter({ config, services }) {
           const name = document.getElementById('auth-name')?.value || '';
           const serviceInterest = document.getElementById('auth-service')?.value || '';
           const confirmPassword = document.getElementById('auth-confirm')?.value || '';
-          if (password !== confirmPassword) throw new Error('Passwords do not match.');
-          if (!serviceInterest) throw new Error('Please select a service interest.');
+          if (password !== confirmPassword) throw new Error(t('auth.errorMismatch'));
+          if (!serviceInterest) throw new Error(t('auth.errorService'));
           await signupUser({ name, email, serviceInterest, password });
-          showToast('Account created', 'Welcome to the journal.');
+          showToast(t('messages.accountCreatedTitle'), t('messages.accountCreatedBody'));
         } else {
           await loginUser(email, password);
-          showToast('Signed in', 'Welcome back.');
+          showToast(t('messages.signedInTitle'), t('messages.signedInBody'));
         }
 
         updateAuthUI();
@@ -336,7 +355,7 @@ export function initRouter({ config, services }) {
             try {
               addComment({ articleId: pending.articleId, body: pending.body, user });
               clearPendingComment();
-              showToast('Comment posted', 'Your comment is now live.');
+              showToast(t('messages.commentPostedTitle'), t('messages.commentPostedBody'));
               window.location.hash = `#/articles/${encodeURIComponent(pending.articleId)}`;
               return;
             } catch {
@@ -349,7 +368,7 @@ export function initRouter({ config, services }) {
 
         window.location.hash = '#/articles';
       } catch (error) {
-        showInlineError(errorEl, error.message || 'Something went wrong. Please try again.');
+        showInlineError(errorEl, error.message || t('messages.genericError'));
         if (submitButton) submitButton.disabled = false;
       }
     });
@@ -386,7 +405,7 @@ export function initRouter({ config, services }) {
           if (coverInput) coverInput.value = dataUrl;
           updateCoverPreview();
         } catch (error) {
-          showInlineError(errorEl, error.message || 'Unable to read the image file.');
+          showInlineError(errorEl, error.message || t('errors.utils.imageFileRead'));
         }
       });
     }
@@ -400,7 +419,7 @@ export function initRouter({ config, services }) {
         return;
       }
       if (!isOwner(user)) {
-        showInlineError(errorEl, 'Only Fajar Dwi Putra can publish articles.');
+        showInlineError(errorEl, t('errors.store.onlyOwnerPublish', { name: config.name }));
         return;
       }
       try {
@@ -414,13 +433,13 @@ export function initRouter({ config, services }) {
         const rawCover = coverInput?.value || '';
         const coverImage = sanitizeImageUrl(rawCover);
         if (rawCover.trim() && !coverImage) {
-          throw new Error('Cover image must be a valid http(s) URL, a site path starting with /, or an uploaded image.');
+          throw new Error(t('errors.store.coverInvalid'));
         }
         const article = addArticle({ title, excerpt, content, tags, author: user, coverImage });
-        showToast('Article published', 'Your article is now live.');
+        showToast(t('messages.articlePublishedTitle'), t('messages.articlePublishedBody'));
         window.location.hash = `#/articles/${encodeURIComponent(article.id)}`;
       } catch (error) {
-        showInlineError(errorEl, error.message || 'Unable to publish article.');
+        showInlineError(errorEl, error.message || t('messages.genericError'));
       }
     });
   };
@@ -450,7 +469,7 @@ export function initRouter({ config, services }) {
           const currentPassword = document.getElementById('admin-current-password')?.value || '';
           const newPassword = document.getElementById('admin-new-password')?.value || '';
           const confirmPassword = document.getElementById('admin-confirm-password')?.value || '';
-          if (newPassword !== confirmPassword) throw new Error('New password and confirmation do not match.');
+          if (newPassword !== confirmPassword) throw new Error(t('messages.passwordErrorMismatch'));
           await changePassword({ currentPassword, newPassword });
           passwordForm.reset();
           if (hint) {
@@ -463,13 +482,12 @@ export function initRouter({ config, services }) {
             confirmInput.removeAttribute('aria-invalid');
           }
           if (successEl) {
-            successEl.textContent =
-              '// Password updated successfully. Use the new password on your next sign in. Demo owner accounts without a previous password can set one here.';
+            successEl.textContent = t('messages.passwordInlineSuccess');
             successEl.classList.remove('hidden');
           }
-          showToast('Password updated', 'Admin password changed successfully.');
+          showToast(t('messages.passwordUpdatedTitle'), t('messages.passwordUpdatedBody'));
         } catch (error) {
-          showInlineError(errorEl, error.message || 'Unable to change password.');
+          showInlineError(errorEl, error.message || t('messages.passwordErrorGeneric'));
         } finally {
           if (submitButton) submitButton.disabled = false;
         }
@@ -481,13 +499,13 @@ export function initRouter({ config, services }) {
         const user = getCurrentUser();
         if (!isOwner(user)) return;
         const title = button.dataset.articleTitle || 'this article';
-        if (!window.confirm(`Delete "${title}" and all of its comments? This cannot be undone.`)) return;
+        if (!window.confirm(t('messages.deleteArticleConfirm', { title }))) return;
         try {
           deleteArticle(button.dataset.adminDeleteArticle, user);
-          showToast('Article deleted', 'The article and its comments were removed.');
+          showToast(t('messages.articleDeletedTitle'), t('messages.articleDeletedBody'));
           renderAdminView();
         } catch (error) {
-          showToast('Delete failed', error.message || 'Unable to delete article.');
+          showToast(t('messages.deleteFailedTitle'), error.message || t('messages.deleteArticleFailedBody'));
         }
       });
     });
@@ -496,13 +514,13 @@ export function initRouter({ config, services }) {
       button.addEventListener('click', () => {
         const user = getCurrentUser();
         if (!isOwner(user)) return;
-        if (!window.confirm('Delete this comment? This cannot be undone.')) return;
+        if (!window.confirm(t('messages.deleteCommentConfirm'))) return;
         try {
           deleteComment(button.dataset.adminDeleteComment, user);
-          showToast('Comment deleted', 'The comment was removed.');
+          showToast(t('messages.commentDeletedTitle'), t('messages.commentDeletedBody'));
           renderAdminView();
         } catch (error) {
-          showToast('Delete failed', error.message || 'Unable to delete comment.');
+          showToast(t('messages.deleteFailedTitle'), error.message || t('messages.deleteCommentFailedBody'));
         }
       });
     });
@@ -515,18 +533,18 @@ export function initRouter({ config, services }) {
       subpage.innerHTML = `
         <section class="min-h-screen">
           <div class="max-w-[900px] mx-auto px-4 sm:px-8 py-12 sm:py-20">
-            <a href="#/articles" class="inline-flex items-center gap-2 font-mono text-xs text-muted hover:text-offwhite transition-colors"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to articles</a>
+            <a href="#/articles" class="inline-flex items-center gap-2 font-mono text-xs text-muted hover:text-offwhite transition-colors"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> ${escapeHtml(t('common.backToArticles'))}</a>
             <div class="mt-8 p-8 sm:p-12 bg-surface border border-hairline text-center">
-              <span class="font-mono text-xs text-accent uppercase tracking-widest block mb-3">// Admin console — Restricted</span>
-              <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-offwhite uppercase">Admin access required</h1>
-              <p class="text-muted text-sm sm:text-base leading-relaxed max-w-xl mx-auto mt-4">This panel is only available to the owner account. Public signup always creates a reader account and cannot grant owner access. For this local demo you can open the owner console below — all data stays in this browser.</p>
-              ${isLoggedIn ? `<p class="mt-3 font-mono text-[11px] text-muted">// Currently signed in as ${escapeHtml(user.name)} (${escapeHtml(user.email)})</p>` : ''}
+              <span class="font-mono text-xs text-accent uppercase tracking-widest block mb-3">${escapeHtml(t('admin.restrictedEyebrow'))}</span>
+              <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-offwhite uppercase">${escapeHtml(t('admin.restrictedHeading'))}</h1>
+              <p class="text-muted text-sm sm:text-base leading-relaxed max-w-xl mx-auto mt-4">${escapeHtml(t('admin.restrictedText'))}</p>
+              ${isLoggedIn ? `<p class="mt-3 font-mono text-[11px] text-muted">${escapeHtml(t('articles.write.currentlySignedIn', { name: user.name, email: user.email }))}</p>` : ''}
               <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
                 ${isLoggedIn
-                  ? `<button type="button" data-auth-logout class="px-6 py-3.5 bg-accent hover:bg-offwhite text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors inline-flex items-center gap-2.5 cursor-pointer">Sign out &amp; switch account <i data-lucide="log-out" class="w-4 h-4"></i></button>`
-                  : `<a href="#/login" class="px-6 py-3.5 bg-accent hover:bg-offwhite text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors inline-flex items-center gap-2.5">Admin sign in <i data-lucide="log-in" class="w-4 h-4"></i></a>`}
-                <button type="button" data-owner-demo class="px-6 py-3.5 bg-obsidian border border-volt hover:border-accent text-volt hover:text-accent font-mono text-xs font-bold uppercase tracking-widest transition-colors inline-flex items-center gap-2.5 cursor-pointer disabled:opacity-50">Enter owner console (demo) <i data-lucide="key-round" class="w-4 h-4"></i></button>
-                <a href="#/articles" class="px-6 py-3.5 bg-obsidian border border-hairlineLight hover:border-offwhite text-offwhite font-mono text-xs font-semibold uppercase tracking-widest transition-colors inline-flex items-center gap-2.5">Back to articles <i data-lucide="arrow-left" class="w-4 h-4 text-accent"></i></a>
+                  ? `<button type="button" data-auth-logout class="px-6 py-3.5 bg-accent hover:bg-offwhite text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors inline-flex items-center gap-2.5 cursor-pointer">${escapeHtml(t('articles.write.signOutSwitch'))} <i data-lucide="log-out" class="w-4 h-4"></i></button>`
+                  : `<a href="#/login" class="px-6 py-3.5 bg-accent hover:bg-offwhite text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors inline-flex items-center gap-2.5">${escapeHtml(t('admin.adminSignIn'))} <i data-lucide="log-in" class="w-4 h-4"></i></a>`}
+                <button type="button" data-owner-demo class="px-6 py-3.5 bg-obsidian border border-volt hover:border-accent text-volt hover:text-accent font-mono text-xs font-bold uppercase tracking-widest transition-colors inline-flex items-center gap-2.5 cursor-pointer disabled:opacity-50">${escapeHtml(t('auth.ownerButton'))} <i data-lucide="key-round" class="w-4 h-4"></i></button>
+                <a href="#/articles" class="px-6 py-3.5 bg-obsidian border border-hairlineLight hover:border-offwhite text-offwhite font-mono text-xs font-semibold uppercase tracking-widest transition-colors inline-flex items-center gap-2.5">${escapeHtml(t('common.backToArticles'))} <i data-lucide="arrow-left" class="w-4 h-4 text-accent"></i></a>
               </div>
             </div>
           </div>
@@ -597,15 +615,15 @@ export function initRouter({ config, services }) {
       bindWritePage();
       refreshIcons(subpage);
       applySimpleMeta({
-        title: 'Write an article',
-        description: 'Owner workspace for writing and publishing engineering notes on the FAJAR_ journal.',
+        title: t('meta.writeTitle'),
+        description: t('meta.writeDescription'),
         hashPath: '/write',
       });
     } else if (path === '/admin' || path === '/admin/') {
       renderAdminView();
       applySimpleMeta({
-        title: 'Admin console (local demo)',
-        description: 'Local demo admin console for managing articles, comments, and reader accounts in the FAJAR_ journal.',
+        title: t('meta.adminTitle'),
+        description: t('meta.adminDescription'),
         hashPath: '/admin',
         noindex: true,
       });
@@ -614,8 +632,8 @@ export function initRouter({ config, services }) {
       bindAuthPage('login');
       refreshIcons(subpage);
       applySimpleMeta({
-        title: 'Sign in',
-        description: 'Sign in to your reader account to join the discussion on FAJAR_ articles.',
+        title: t('meta.loginTitle'),
+        description: t('meta.loginDescription'),
         hashPath: '/login',
       });
     } else if (path === '/signup') {
@@ -623,30 +641,30 @@ export function initRouter({ config, services }) {
       bindAuthPage('signup');
       refreshIcons(subpage);
       applySimpleMeta({
-        title: 'Create account',
-        description: 'Create a reader account to comment on engineering articles in the FAJAR_ journal.',
+        title: t('meta.signupTitle'),
+        description: t('meta.signupDescription'),
         hashPath: '/signup',
       });
     } else if (path === '/privacy') {
       subpage.innerHTML = renderPrivacyPage(config);
       refreshIcons(subpage);
       applySimpleMeta({
-        title: 'Privacy Policy',
-        description: 'How Fajar Dwi Putra handles inquiry data, local demo storage, and reader privacy in this portfolio.',
+        title: t('meta.privacyTitle'),
+        description: t('meta.privacyDescription'),
         hashPath: '/privacy',
       });
     } else if (path === '/terms') {
       subpage.innerHTML = renderTermsPage(config);
       refreshIcons(subpage);
       applySimpleMeta({
-        title: 'Terms of Use',
-        description: 'Terms of use for the FAJAR_ portfolio and engineering journal of Fajar Dwi Putra.',
+        title: t('meta.termsTitle'),
+        description: t('meta.termsDescription'),
         hashPath: '/terms',
       });
     } else {
-      subpage.innerHTML = renderNotFound('Page not found', 'The page you are looking for could not be found.');
+      subpage.innerHTML = renderNotFound(t('messages.pageNotFoundHeading'), t('messages.pageNotFoundText'));
       refreshIcons(subpage);
-      applyNotFoundMeta('Page not found (404)');
+      applyNotFoundMeta(t('meta.notFoundTitle'));
     }
 
     updateAuthUI();
@@ -670,7 +688,7 @@ export function initRouter({ config, services }) {
     if (!logoutButton) return;
     logoutUser();
     updateAuthUI();
-    showToast('Signed out', 'You have been logged out.');
+    showToast(t('messages.signedOutTitle'), t('messages.signedOutBody'));
     if (window.location.hash.startsWith('#/')) route();
   });
 

@@ -1,5 +1,6 @@
 ﻿import { refreshIcons } from '../resources/js/lib/icons.js';
 import { buildInquiryMailto, submitInquiry, validateInquiry } from '../resources/js/lib/inquiry.js';
+import { getLocale, setLocale, t } from '../resources/js/lib/i18n.js';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -72,6 +73,18 @@ export function bootInteractions({ config, works }) {
   initFaqAccordion();
   initInquiryForm(config);
   initBackToTop();
+  initLocaleSwitcher();
+}
+
+function initLocaleSwitcher() {
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-locale]');
+    if (!button) return;
+    const next = button.getAttribute('data-locale');
+    if (!next || next === getLocale()) return;
+    setLocale(next);
+    window.location.reload();
+  });
 }
 
 function startJakartaClock() {
@@ -171,9 +184,9 @@ function initCopyEmail(email) {
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(email);
-        showToast('Email copied', `${email} is ready to paste.`);
+        showToast(t('messages.emailCopiedTitle'), t('messages.emailCopiedBody', { email }));
       } catch {
-        showToast('Direct contact email', email);
+        showToast(t('messages.directContactTitle'), email);
       }
     });
   });
@@ -181,7 +194,7 @@ function initCopyEmail(email) {
 
 function initWorkFilters() {
   const filterBtns = document.querySelectorAll('.work-filter-btn');
-  const workCards = document.querySelectorAll('.work-card');
+  const workCards = document.querySelectorAll('#works-grid .work-card[data-category]');
   filterBtns.forEach((btn) =>
     btn.addEventListener('click', () => {
       const filter = btn.dataset.filter;
@@ -196,7 +209,7 @@ function initWorkFilters() {
         }
       });
       workCards.forEach((card) => {
-        const categories = card.dataset.category.split(' ');
+        const categories = (card.dataset.category || '').split(' ');
         card.classList.toggle('hidden', filter !== 'all' && !categories.includes(filter));
       });
     }),
@@ -238,7 +251,7 @@ function openProjectModal(work, trigger) {
   if (!modal || !work) return;
   modalTrigger = trigger || document.activeElement;
   document.getElementById('modal-tag').textContent = `// ${work.tag}`;
-  document.getElementById('modal-year').textContent = `YEAR: ${work.year}`;
+  document.getElementById('modal-year').textContent = t('works.modalYear', { year: work.year });
   document.getElementById('modal-scope').textContent = work.scope.toUpperCase();
   document.getElementById('modal-title').textContent = work.title;
   document.getElementById('modal-summary').textContent = work.summary;
@@ -374,7 +387,7 @@ function initInquiryForm(config) {
 
   const setSending = (sending) => {
     if (submitBtn) submitBtn.disabled = sending;
-    if (submitLabel) submitLabel.textContent = sending ? 'Transmitting…' : 'Transmit inquiry';
+    if (submitLabel) submitLabel.textContent = sending ? t('inquiry.sending') : t('contact.submit');
   };
 
   form.addEventListener('submit', async (event) => {
@@ -414,21 +427,30 @@ function initInquiryForm(config) {
 
         showFormMessage(
           'success',
-          'Brief delivered // inquiry sent',
-          `${data.name}, your inquiry about ${data.service} (${data.scope}) was sent. A reply will go to ${data.email}.`,
+          t('inquiry.successTitle'),
+          t('inquiry.successText', {
+            name: data.name,
+            service: data.service,
+            scope: data.scope,
+            email: data.email,
+          }),
         );
-        showToast('Inquiry sent', `Brief delivered for ${data.service}.`);
+        showToast(t('inquiry.successToastTitle'), t('inquiry.successToastText', { service: data.service }));
         form.reset();
         setSending(false);
         return;
       } catch (error) {
         showFormMessage(
           'warning',
-          'Delivery failed // email draft prepared',
-          `${data.name}, the online form could not deliver your brief (${error.message || 'network error'}). Your email app has been opened with the complete brief to ${config.email} — press Send there, or retry below.`,
+          t('inquiry.failureTitle'),
+          t('inquiry.failureText', {
+            name: data.name,
+            reason: error.message || 'network error',
+            email: config.email,
+          }),
           { showFallback: true },
         );
-        showToast('Inquiry not sent', 'Opening your email app as a fallback.');
+        showToast(t('inquiry.failureToastTitle'), t('inquiry.failureToastText'));
         setSending(false);
         window.location.href = mailtoHref;
         return;
@@ -438,21 +460,51 @@ function initInquiryForm(config) {
     // Endpoint belum dikonfigurasi (VITE_INQUIRY_ENDPOINT kosong): buka draft email lengkap sebagai fallback.
     showFormMessage(
       'warning',
-      'Email draft prepared // press Send to deliver',
-      `${data.name}, your brief for ${data.service} (${data.scope}) is ready in your email app addressed to ${config.email}. Press Send there to deliver it. If nothing opened, use the email draft link below or write directly to ${config.email}.`,
+      t('inquiry.fallbackTitle'),
+      t('inquiry.fallbackText', {
+        name: data.name,
+        service: data.service,
+        scope: data.scope,
+        email: config.email,
+      }),
       { showFallback: true },
     );
-    showToast('Email draft prepared', `Complete your inquiry to ${config.email}.`);
+    showToast(t('inquiry.fallbackToastTitle'), t('inquiry.fallbackToastText', { email: config.email }));
     window.location.href = mailtoHref;
     form.reset();
   });
 }
 
 function initBackToTop() {
-  document.querySelector('[data-back-top]')?.addEventListener('click', () => {
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-  });
+  const buttons = document.querySelectorAll('[data-back-top]');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }),
+  );
+
+  const floatingButton = document.getElementById('floating-back-to-top');
+  if (!floatingButton) return;
+  const footer = document.querySelector('footer');
+
+  const updateVisibility = () => {
+    const footerInView = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
+    const visible = window.scrollY > 420 && !footerInView;
+    floatingButton.classList.toggle('opacity-0', !visible);
+    floatingButton.classList.toggle('translate-y-4', !visible);
+    floatingButton.classList.toggle('pointer-events-none', !visible);
+    floatingButton.classList.toggle('opacity-100', visible);
+    floatingButton.classList.toggle('translate-y-0', visible);
+    floatingButton.classList.toggle('pointer-events-auto', visible);
+    floatingButton.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    if (visible) floatingButton.removeAttribute('inert');
+    else floatingButton.setAttribute('inert', '');
+  };
+
+  updateVisibility();
+  window.addEventListener('scroll', updateVisibility, { passive: true });
+  window.addEventListener('resize', updateVisibility, { passive: true });
 }
 
 export function showToast(title, message) {

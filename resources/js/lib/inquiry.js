@@ -1,4 +1,5 @@
 import { isValidEmail } from './utils.js';
+import { t } from './i18n.js';
 
 export const INQUIRY_LIMITS = {
   nameMin: 2,
@@ -22,27 +23,27 @@ export function validateInquiry(input) {
   const fields = {};
 
   if (data.name.length < INQUIRY_LIMITS.nameMin) {
-    errors.push(`Please enter your name (at least ${INQUIRY_LIMITS.nameMin} characters).`);
+    errors.push(t('errors.inquiry.nameMin', { min: INQUIRY_LIMITS.nameMin }));
     fields.name = true;
   }
   if (!isValidEmail(data.email)) {
-    errors.push('Please enter a valid email address.');
+    errors.push(t('errors.inquiry.invalidEmail'));
     fields.email = true;
   }
   if (!data.service) {
-    errors.push('Please choose a service interest.');
+    errors.push(t('errors.inquiry.serviceRequired'));
     fields.service = true;
   }
   if (!data.scope) {
-    errors.push('Please choose an engagement scope.');
+    errors.push(t('errors.inquiry.scopeRequired'));
     fields.scope = true;
   }
   if (data.details.length < INQUIRY_LIMITS.detailsMin) {
-    errors.push(`Please describe your project brief (at least ${INQUIRY_LIMITS.detailsMin} characters).`);
+    errors.push(t('errors.inquiry.detailsMin', { min: INQUIRY_LIMITS.detailsMin }));
     fields.details = true;
   }
   if (data.details.length > INQUIRY_LIMITS.detailsMax) {
-    errors.push(`Project brief must be ${INQUIRY_LIMITS.detailsMax} characters or fewer.`);
+    errors.push(t('errors.inquiry.detailsTooLong', { max: INQUIRY_LIMITS.detailsMax }));
     fields.details = true;
   }
 
@@ -64,9 +65,9 @@ export function buildInquiryPayload(input, meta = {}) {
  */
 export async function submitInquiry(endpoint, input, { meta = {}, fetchImpl } = {}) {
   const url = String(endpoint || '').trim();
-  if (!url) throw new Error('Inquiry endpoint is not configured.');
+  if (!url) throw new Error(t('errors.inquiry.endpointMissing'));
   const doFetch = fetchImpl || globalThis.fetch;
-  if (typeof doFetch !== 'function') throw new Error('Fetch API is not available in this browser.');
+  if (typeof doFetch !== 'function') throw new Error(t('errors.inquiry.fetchUnavailable'));
   const payload = buildInquiryPayload(input, meta);
   const response = await doFetch(url, {
     method: 'POST',
@@ -74,7 +75,7 @@ export async function submitInquiry(endpoint, input, { meta = {}, fetchImpl } = 
     body: JSON.stringify(payload),
   });
   if (!response || !response.ok) {
-    throw new Error(`Form endpoint responded with HTTP ${response ? response.status : 'network error'}.`);
+    throw new Error(t('errors.inquiry.httpError', { status: response ? response.status : 'network error' }));
   }
   return payload;
 }
